@@ -1,0 +1,62 @@
+色彩、背景與內容樣式
+#colors-and-color-models-1|10446|色彩模型|先辨認色彩表示法，再判斷透明度影響背景還是整組內容。
+RGB / HEX|紅綠藍各通道 0–255。#RGB 每位重複，#0af 即 #00aaff。|色名可快速指定常見色。精確比色用數值，green 不等於 lime。
+HSL|色相 0° 紅、120° 綠、240° 藍。飽和度 0% 為灰階。|亮度 0% 黑、100% 白。HSV 的 V 是明度，CMYK 常用於印刷，不能直接假設 hsv() 是標準 CSS 函式。
+alpha / opacity|rgba 或 hsla 的 alpha 只作用於該顏色。opacity 將元素和後代一起合成。|0 全透明、1 不透明。子元素設 1 無法抵銷父層整組透明。
+>.box {background:rgba(0,0,255,.5);color:white}|背景為半透明藍，白字本身仍完全不透明。|要讓整個容器連同圖片淡出，使用 opacity。
+?Which part has half opacity here?|Blue background|White letters|Both|Neither
+?Which declaration fades the entire card including its children?|opacity:.5|color:transparent|background:transparent|visibility:hidden
+?Which equals #0af?|rgb(0,170,255)|rgb(0,10,15)|rgb(0,255,170)|rgb(255,170,0)|展開成 00、aa、ff，依序為 0、170、255。
+#color-related-properties-1|4512|前景、邊框與陰影|以著色位置判斷屬性，別把外框和邊框混用。
+color / background-color|前者通常繼承，後者預設透明，會透出下層。|background 簡寫還會重設背景圖等未列出的欄位。
+border-color|要看到邊框還要有非 none 的樣式和寬度。border:2px solid red 一次指定三者。|outline-color 控制輪廓，outline 通常不占版面空間。別移除鍵盤焦點提示。
+box-shadow|依序為水平位移、垂直位移、模糊、擴散與顏色。inset 為內陰影。|text-shadow 針對字形，沒有擴散半徑。currentColor 取目前文字顏色。
+>.tag {color:navy;border:2px solid currentColor;box-shadow:4px 2px 6px gray}|框線沿用深藍，灰影向右 4px、下 2px，模糊 6px。|若只寫 border-color，預設 border-style 仍為 none。
+?What is the border color?|Navy|Gray|White|Transparent
+?Why is a border invisible when only border-color is set?|No border style|No shadow|Missing padding|Missing outline
+#background-properties-and-gradient-functions-1|5897|背景與漸層|先定縮放，再決定位置、重複與捲動方式。
+background-image|url() 載入圖，逗號可分多層，第一層在最上。|background-blend-mode:multiply 等控制背景層與底色如何混合。
+background-size|cover 保比例填滿可裁切，contain 保比例完整顯示可留白。|position:center 決定多餘空間分配。repeat-x、repeat-y 只沿單軸平鋪。
+background-attachment|scroll 隨元素移動，fixed 通常相對視窗固定，local 隨內部內容捲動。|no-repeat 只控制平鋪，不會固定背景。
+gradient|linear-gradient(to right,red,blue) 由左到右；radial-gradient(circle,red,blue) 從圓心向外。|漸層屬於 image，可加色標百分比，不能當作 background-color 的值。
+>.hero {background:url(a.jpg) center / cover no-repeat}|比例不同時，背景置中裁切以填滿整區，不重複。|需要整張照片都可見時改成 contain，可能留下空白。
+?What happens with differing aspect ratios?|Centered crop|Stretch without preserving ratio|Tiling|Always extra space
+?Which size preserves the entire image?|contain|cover|100% 100%|repeat
+?Which declaration creates a circular gradient?|background:radial-gradient(circle,red,blue)|background-color:radial-gradient(red,blue)|background:linear-gradient(red,blue)|color:circle|漸層是背景影像，圓形用 radial-gradient。
+#shorthand-and-longhand-css-properties-1|4442|簡寫與單項覆寫|由上而下展開簡寫，再比較同一方向的最終值。
+一至三值|一值四邊共用，兩值上下與左右，三值上、左右、下。|margin 可負，padding 不接受負值。
+四值順序|上、右、下、左，從十二點順時針讀。|只調一邊用 margin-left 等 longhand，避免動到其他邊。
+簡寫重設|簡寫能減少重複，但未填的子屬性可能回到初始值。|例如 background:red 會清除先前同權重設定的背景圖。
+>.x {padding:4px 8px 12px;padding-left:2px}|上 4、右 8、下 12、左 2。左邊原為 8，後來被單項覆寫。|只想改上方外距要用 margin-top，margin 會同時設定其他方向。
+?Which is the final left padding?|2px|4px|8px|12px
+?Which changes only the top outer gap?|margin-top|padding-top|margin|top
+#css-text-styling-properties-1|9316|字型與文字|把字體、行框與字間空間分開計算。
+font-family / size|字型以逗號排列備援。em 設字級時看父層，rem 看根元素，px 是 CSS 像素。|font-weight:700 指粗細，font-style:italic 指斜體。
+text-align / line-height|align 控制行內內容水平位置。無單位行高乘當前字級。|置中段落的文字不代表置中段落盒子。
+text-transform|uppercase、lowercase、capitalize 控制顯示大小寫。|不改寫原始文字。text-decoration 提供 underline、line-through 等線條。
+spacing / shadow|letter-spacing 管字元，word-spacing 管單字間距。text-shadow:1px 2px 3px gray 添加字影。|改行距找 line-height，不是字距。
+>p {font-size:20px;line-height:1.4;text-transform:uppercase}|行高 20×1.4＝28px，hello 顯示 HELLO。|加大單字間空隙用 word-spacing，letter-spacing 會改變單字內部。
+?What is the line height?|28px|20px|1.4px|14px
+?Which property separates words without spacing every letter?|word-spacing|letter-spacing|line-height|font-weight
+#list-properties-1|6632|清單標記與縮排|ol 的順序與 ul 的無序語意不會因外觀改變。
+list-style-type|disc、circle、square、decimal、upper-roman 等改符號，none 隱藏標記。|dl 用 dt 與 dd 表達配對，不靠 li 編號。
+list-style-image|用 url() 指定標記圖，載入失敗時可退回 type。|list-style 可合寫 type、position、image。
+list-style-position|inside 進入文字行內，outside 在文字區外，換行後起點不同。|移除項目符號仍可能有 ul 的 padding。li 間距用 margin，項目內行距用 line-height。
+>ul {list-style:square inside url(dot.png)}|圖片失敗時使用方形標記，位置在文字區內。|要移到文字區外，設定 list-style-position:outside。
+?If the image fails, which marker appears?|Square|Disc|Decimal|None
+?Which moves the marker outside the text block?|list-style-position:outside|list-style-type:outside|position:outside|list-style-image:none
+#hyperlink-properties|6082|連結狀態|同時符合多個偽類時要看權重和順序。
+:link / :visited|分別選未造訪與已造訪連結。|基於隱私，visited 能改的樣式受限，常用顏色。
+:focus / :hover|鍵盤聚焦與游標移入是不同狀態。|焦點宜保留輪廓。觸控裝置未必能穩定觸發 hover。
+:active|通常在按下至放開期間成立。常見排列 link、visited、focus、hover、active。|以 color、底線、背景等提示可點性。active 並不持續代表目前頁面。
+>a:hover {color:blue} a:active {color:red}|同時移入和按下時，權重相等，後寫的紅色勝出。|鍵盤 Tab 選取要看 :focus，不必有滑鼠移入。
+?Which color wins while both match?|Red|Blue|Purple|Black
+?Which state targets keyboard focus?|:focus|:hover|:visited|:active
+#image-properties|6501|圖片尺寸與裁切|先求 img 盒子大小，再看盒內圖像如何縮放。
+尺寸限制|max-width:100% 搭配 height:auto 防止超出容器且保持比例。|width:100% 可能放大小圖。max-height 只限制高度。
+object-fit|fill 可拉伸，contain 可留白，cover 可裁切，none 不縮放，scale-down 取 none 與 contain 中較小者。|object-position 決定圖片在盒內的對齊，背景圖才用 background-position。
+邊框與陰影|正方形加 border-radius:50% 得圓形，長方形得到橢圓。border 畫框，box-shadow 跟隨盒形。|filter 可串接 grayscale、blur、brightness 等，順序可能影響效果。
+z-index|控制同一堆疊環境內的前後順序，常和定位一起用。|不同堆疊環境不能只比較數值大小。
+>img {width:100px;height:100px;object-fit:cover;object-position:left center}|200×100 圖置入 100×100 盒子，保留左側，右半裁去。|要全部轉成灰階用 filter:grayscale(100%)，opacity 只調透明度。
+?Which half of a 200 by 100 image remains visible?|Left|Right|Top|Bottom
+?Which declaration removes color without fading the image?|filter:grayscale(100%)|opacity:0|color:gray|filter:blur(1px)

@@ -1,0 +1,60 @@
+樣式放在哪裡與優先順序|1,4
+先分清楚 HTML 的屬性、元素和 CSS 宣告。題目出現兩個 color 時，先確認兩條規則是否都選中同一元素。
+style 屬性|只設定眼前這一個元素，適合單點範例。寫在開始標籤，值為 CSS 宣告清單。|style="color: red; font-size: 18px"。HTML 屬性用等號，CSS 屬性和值用冒號，多個宣告用分號。
+<style> 元素|同一頁很多地方共用規則時，把 internal stylesheet 放在 head。|要寫選擇器和大括號，例如 p { color: navy; }。不要在 style 屬性裡再包一層 p { }。
+外部樣式表|多頁共用同一套視覺設定時可用 <link rel="stylesheet" href="site.css">。|link 用 href。補充：外部和內部樣式不因位置種類就固定誰贏，仍要看優先權和順序。
+元素選擇器|p 選所有段落。h1, p 表示兩種都選。h1 p 中間是空格，表示後代關係。|要套用到所有 p，勿寫 .p，後者找的是 class="p"。
+同一元素衝突|延伸：同來源、同層、一般宣告可先看行內樣式，再比 ID、類別、元素。相同權重以後寫的有效宣告為準。|逐項判斷。行內只改 color 不會把其他規則的 font-size 清掉。題目若出現 !important 要先看重要性。
+繼承 inheritance|文字顏色與多數字型設定會傳給後代，未特別設色的 span 常和父層同色。|直接選中子元素的宣告優先於繼承。padding 和 border 不會自動複製給子元素。
+> <style>\n  p { color: navy; font-size: 18px; }\n  .hot { color: red; }\n</style>\n<p class="hot" style="color: green">A <span>B</span></p>\n<p>C</p>
+= 第一段的行內 green 勝出，B 繼承綠色。第二段只有 p 規則，C 為深藍。兩段都有 18px，因為第一段沒有覆蓋字級。
+! color=red 不是 CSS 宣告。若寫 style="color=red; font-size:20px"，第一項無效，瀏覽器仍可能採用第二項。
+#色碼、字型與相對大小|2,1
+先分前景和背景。顏色換算拆成紅、綠、藍三組。判斷字體大小時，先找父層字級，再處理百分比或 em。
+color / background-color|color 設定文字前景，background-color 填背景。兩者都能用色名、十六進位或 rgb()。|白底藍字要把 blue 給 color。background-color 本身不會更改字色。
+HEX #RRGGBB|每兩位為一組，00 表示 0，FF 表示 255。#000000 黑、#FFFFFF 白、#FF0000 紅。|短寫 #39c 展開為 #3399cc，每位重複。只有每一組兩位相同才可縮寫。
+rgb()|rgb(0, 0, 255) 是藍色。三個通道相等時是灰階。|#00FF00 對應 lime。CSS 的 green 通常指 #008000，考精確數值時須分清。
+font-family|依序尋找可用字型。常見字型有 Arial、Helvetica、Times New Roman。|多字名稱可加引號，逗號隔開。最後常放不加引號的 serif、sans-serif 或 monospace。程式碼常用等寬字。
+font-size|px、pt 為絕對長度單位。設字級時 150% 與 1.5em 都等於父字級的 1.5 倍。|延伸：rem 以根元素字級計。巢狀 em 會逐層相乘。非零長度通常要有單位。
+font-weight|normal 通常對應 400，bold 對應 700。lighter、bolder 相對父層調整。|900 指字重，非 900px。字型不提供指定粗細時可能改用鄰近字重。
+font-style|normal、italic、oblique 分別代表正常、斜體、傾斜。|想要粗斜體要分設 weight 和 style。斜體外觀本身不賦予 em 的語氣。
+> <div style="font-size:20px; color:#fff; background-color:#039">\n  A <span style="font-size:75%; font-weight:700; font-style:italic">B</span>\n</div>
+= #039 展開為 #003399。A 是 20px 白字，B 是 15px 白色粗斜體。B 背景透明，因此仍看得到下方的深藍底。
+! font-color、text-size、font-style:bold 都不是這裡要用的宣告，依序改為 color、font-size、font-weight:bold。
+#行內片段與區塊容器|3,1
+先找要一起處理的範圍。句子裡幾個字選 span，多個段落、圖和按鈕一起包起來選 div。
+<span>|無特定語意的行內容器，適合替一句話的其中一部分加 class、語言或顏色。|全域屬性。預設不強迫換行。內容要符合行內文字類別，不能任意塞入段落。
+<div>|通用區塊容器，用來把圖片、段落、按鈕組成一個區域。|全域屬性。預設前後換行，可用共同邊框包住多個子元素。不可放在 p 裡維持同一段。
+何時換語意標籤|題幹只要求包裝與美化可用 div、span。若是強調、導覽、獨立文章，優先 em、nav、article。|CSS 可改 display，不會改標籤的文件角色。把 span 設 block 不會變成標題。
+border|用寬度、樣式、顏色描述外框，例如 2px solid teal。|只寫顏色與寬度，若樣式仍為 none 就看不到框。solid 是實線，dashed 是虛線。
+padding / margin|內容到邊框是 padding，框外到鄰居的空間是 margin。|兩值順序為上下、左右。四值從上方開始順時針。padding:4px 8px 代表左右各 8px。
+盒子寬度|延伸：一般區塊在 content-box 下，總邊框寬度＝內容寬＋左右 padding＋左右 border。|border-box 指定寬度已含內距與框線。外距不算在邊框內，普通非替換行內 span 的 width 通常不生效。
+> <div style="border:2px solid teal; padding:8px">\n  <p>第 <span style="color:red">3</span> 題</p>\n  <button type="button">作答</button>\n</div>
+= 整個 div 只有一圈框。數字 3 在句中變紅，其餘文字沒有跟著變紅。段落和按鈕都位於框內，內距在框線內側。
+! 想只改 3 的顏色卻將 style 放在整個 p，其他文字也會套用。若改用 div 包數字，還會打斷 p。
+#全域屬性與選擇器配對|4,1
+題目中 id、class、title 常一起出現。先分清誰用來定位、誰負責分組、誰是提示。這些名稱不會自動變成畫面上的文字。
+id|同一文件唯一的識別值，可作為頁內跳轉目的地、label 目標及 JavaScript 查找依據。|id="note" 對應 #note、href="#note"、for="note" 或 getElementById("note")。後兩者不加 #。
+class|重複使用的分類。同一元素可屬於多類，同一類可用在各種標籤上。|class="item sale" 是兩個類別。CSS .item.sale 代表同時具備，.item .sale 代表後代。
+title|補充描述，滑鼠停留時瀏覽器可能顯示工具提示。|不等同於 head 的 title 元素，不能取代按鈕可見名稱、圖片 alt 或欄位 label。
+accesskey|提供鍵盤快捷提示以聚焦或啟動元素。|實際搭配的修飾鍵依作業系統與瀏覽器而異，可能與既有快捷鍵衝突。
+lang|宣告元素內文字的主要語言，子元素可局部覆蓋。|zh-Hant 為繁體中文，en 為英文。lang 不翻譯內容，也不設定文字方向。
+dir|ltr 由左至右、rtl 由右至左、auto 依文字判斷基本方向。|方向與水平對齊是不同概念。不能把 dir="right" 當成 text-align:right。
+hidden|表示目前不呈現的內容。一般情況下不占排版空間。|hidden="false" 仍會隱藏。要顯示可移除屬性。內容仍留在 DOM。
+translate|translate="no" 提醒翻譯工具保留品牌、產品代號等原文，yes 允許翻譯。|不是強制翻譯指令。工具是否遵守仍依實作而定。
+> <p id="lead" class="card hot" title="今日重點">A</p>\n<p class="card">B <span class="hot">C</span></p>\n<p hidden="false">D</p>
+= .card 選兩個段落，.card.hot 只選第一段，.card .hot 選到 C 的 span。#lead 只選 A 那段。D 預設不顯示。
+! class="card,hot" 不是兩個類別，逗號會成為值的一部分。標記裡用空白分隔，CSS 裡的逗號則表示選擇器聯集。
+#事件與 data-* 自訂資料|5,4
+事件回答「何時執行」，資料屬性回答「這個元素記了什麼」。把資料放上頁面不會自動觸發動作。
+onclick|使用者啟動按鈕時執行程式。原生按鈕也支援鍵盤啟動。|HTML 行內處理器寫 onclick="save()"。延伸：addEventListener 使用事件名 click，不加 on。
+onmouseover|指標移到元素或子元素上時觸發，可用來呈現提示。|移入子元素也可能再次觸發。不要把必要操作只放在滑鼠移入事件。
+onmouseout|指標移出時觸發，常用來復原移入時加上的樣式。|與點擊、放開按鍵不同。在父子元素間移動也可能觸發。
+onkeydown / onkeyup|keydown 在鍵按下時，keyup 在放開時。|長按可能重複觸發 keydown。題目說 release 才選 keyup，不能把兩者一律當成輸入完成。
+data-*|儲存與這個元素有關的自訂資訊，例如食譜編號、商品代碼。|使用 data- 加具體名稱。值不自動顯示，也不會當成表單欄位送出。原始碼可見，勿存機密。
+dataset|延伸：data-recipe-id 對應 dataset.recipeId。連字號加小寫字母轉成大寫字母。|讀到的是字串，"003" 可保留零。若要算術相加，先轉成數字。getAttribute 則要完整的 data-recipe-id。
+事件來源與資料位置|若編號在 li 而按鈕在子層，應從按鈕找最近的 li，再讀其 dataset。|data-* 不會繼承。this 在按鈕的行內事件中指按鈕，不是外層 li。
+> <ul><li data-recipe-id="003">\n  <button type="button" onclick="this.textContent=this.closest('li').dataset.recipeId">顯示編號</button>\n</li></ul>
+= 按鈕起初顯示「顯示編號」。點擊後，程式向上找到 li，讀到字串 003，按鈕文字改成 003。沒有送出表單，也不會自行儲存到伺服器。
+! 寫成 this.dataset.recipeId 會讀按鈕自身，這裡沒有該屬性。若程式要直接從按鈕取值，就把 data-recipe-id 設在按鈕上。
+

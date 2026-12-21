@@ -1,0 +1,52 @@
+1|Which text is used as the tab title?|<head><title>Lab</title><link rel="icon" href="star.png"></head>|Lab|star.png|icon|No title|title 提供分頁文字。link 提供小圖示，檔名不會取代標題。
+1|Which element in head declares a favicon resource?||link|img|picture|a|文件與圖示的關係透過 link 宣告，img 則顯示正文圖片。
+1|What prevents the intended icon URL from being specified?|<link rel="icon" src="favicon.png" type="image/png">|Use href instead of src|Move the tag inside p|Replace icon with stylesheet|Remove the filename|link 使用 href 指定資源，不能照搬 img 的 src。
+1|Which declaration correctly advertises a 32 by 32 PNG icon?||<link rel="icon" href="a.png" type="image/png" sizes="32x32">|<link rel="icon" href="a.png" sizes="32px">|<link rel="png" href="a.png" sizes="32x32">|<link rel="icon" src="a.png" size="32">|rel 是 icon。sizes 用寬x高，type 為 image/png。
+1|A page is at /class/notes/index.html with no base element. Where does this href point?|<link rel="icon" href="/icons/lab.ico">|/icons/lab.ico|/class/icons/lab.ico|/class/notes/icons/lab.ico|/class/notes/index.html/icons/lab.ico|以斜線開頭，從網站根目錄解析，不受目前資料夾層數影響。
+1|Which sizes value describes two provided icon sizes?||16x16 32x32|16px,32px|16x16,32x32|16 32|多個尺寸以空白隔開。sizes 描述已有的圖示規格，不會重新取樣。
+1|Which part is inconsistent for an actual ICO file?|<link rel="icon" href="lab.ico" type="image/png">|The MIME type|The rel value|The use of href|The absence of a closing link tag|教材 ICO 用 image/x-icon。image/png 與實際 ICO 格式不符。
+2|Which document loads inside the frame when the link is followed, assuming embedding is permitted?|<iframe name="view" src="a.html" title="Map"></iframe>\n<a href="b.html" target="view">Next</a>|b.html|a.html again|Map|view.html|連結 target 對應框架 name，載入連結 href 指向的 b.html。
+2|Which element embeds a separate HTML document inside the current page?||iframe|img|link|source|iframe 建立另一個瀏覽環境，在目前頁面內載入文件。
+2|Which permission is still restricted by this sandbox?|<iframe sandbox="allow-scripts allow-popups" src="survey.html"></iframe>|Form submission|Script execution by the sandbox|Opening popups by the sandbox|Displaying ordinary paragraph text|列出的權限放寬腳本和彈窗。要讓 sandbox 放行表單提交，還需 allow-forms。
+2|Which attribute provides a concise accessible description of an iframe?||title="Campus map"|alt="Campus map"|target="Campus map"|href="Campus map"|iframe 以 title 描述內嵌內容。alt 是圖片等元素的替代文字。
+2|What height follows from the stated ratio if the content width is 800px and height is automatic?|iframe { width:100%; aspect-ratio:16/9; height:auto; }|450px|800px|315px|600px|寬高比 16:9，所以 800×9÷16＝450。
+2|Which modern CSS declaration removes the iframe border?||border:0|frameborder:0|scrolling:no|outline:frame|frameborder 是舊 HTML 寫法。CSS 要用 border。
+2|Why does the intended sandboxed form still fail to submit?|<iframe sandbox="allow-scripts" src="form.html"></iframe>|The sandbox lacks allow-forms|The frame needs alt|The URL must use href|The frame must allow fullscreen|腳本與送出表單是獨立權限。allow-scripts 不會解除表單限制。
+2|Which markup requests permission for fullscreen playback in the embedded player?||<iframe src="player.html" allowfullscreen></iframe>|<iframe href="player.html" fullscreen></iframe>|<video iframe="player.html"></video>|<iframe src="player.html" autoplay></iframe>|allowfullscreen 允許內容請求全螢幕，不會在載入時自動進入。
+2|What did scrolling="auto" mean in legacy iframe markup?||Let the browser decide whether scrolling is needed|Scroll to the bottom automatically|Disable all scrolling|Enable autoplay|auto 屬於舊式捲動提示，與媒體播放無關。
+3|What appears in the paragraph?|<p>&lt;b&gt;Hi&lt;/b&gt;</p>|The literal text <b>Hi</b>|Only bold Hi|Only Hi in italics|Nothing|參照轉成文字中的尖括號，不會被重新解析成 b 元素。
+3|Which reference represents an ampersand?||&amp;|&lt;|&quot;|&apos;|amp 代表 &。其餘依序是小於、雙引號、單引號。
+3|Why does this fail to display A?|<p>&#41;</p>|41 is treated as decimal, not hex|The p element blocks numeric references|Only named references work|The semicolon must be removed|十進位 41 是右括號。字母 A 要寫十進位 65 或十六進位 41。
+3|Which fragment displays two copies of A?||&#65;&#x41;|&#41;&#65;|&#x65;&#41;|U+0041U+0041|65₁₀ 與 41₁₆ 都對應 A。U+0041 只是文字記法。
+3|What is displayed after a single HTML parse?|<p>&amp;lt;</p>|&lt;|<|&amp;lt;|>|先把 &amp; 解成 &，後面的 lt; 是普通文字。瀏覽器不會再解一次。
+3|Which pair produces a left arrow followed by an ellipsis?||&larr;&hellip;|&rarr;&hellip;|&lt;&starf;|&larr;&check;|larr 表向左箭頭，hellip 表水平刪節號。
+3|Which code point produces clapping hands rather than raising hands?||&#128079;|&#128588;|&#128514;|&#129300;|拍手 👏 是 U+1F44F，舉雙手 🙌 才是 U+1F64C。教材此處混用了兩組資訊。
+3|Which sequence requests the heart with emoji presentation?||&#10084;&#65039;|&copy;&trade;|&#65039;&#10084;|&reg;&hearts;|先放心形碼位，再放變體選擇符 65039，順序有意義。
+3|Which characters are displayed?|<p>&copy; &reg; &trade; &starf; &check;</p>|© ® ™ ★ ✓|® © ™ ☆ ✓|© ™ ® ♥ ✓|© ® ™ ← …|逐一辨認 copyright、registered、trademark、實心星號、勾號。
+4|Which destination receives a click at (60,30) on an unscaled image?|<map name="m">\n<area shape="rect" coords="0,0,40,50" href="a" alt="A">\n<area shape="rect" coords="50,10,90,60" href="b" alt="B">\n</map>|b|a|Both|Neither|60 超過第一區右界，且在第二區 50 至 90 之間，30 也落在第二區高度範圍內。
+4|A single photo needs three separate clickable destinations. Which set fits?||img, map, area|img, audio, source|figure, figcaption, title|canvas, link, meta|img 顯示相片，map 收納多個 area，每個 area 可指定不同 href。
+4|Why does this image fail to reference the named map?|<img src="a.png" usemap="doors" alt="Doors">\n<map name="doors"></map>|The usemap value needs a leading #|The map name needs a leading #|The image needs href|The map must be in head|正確配對為 usemap="#doors" 與 name="doors"。
+4|Which rectangle extends from (10,20) to (90,70)?||shape="rect" coords="10,20,90,70"|shape="rect" coords="10,20,80,50"|shape="circle" coords="10,20,90,70"|shape="rect" coords="20,10,70,90"|rect 的後兩個數字是右下角座標，不是寬 80、高 50。
+4|What is the width of this rectangular region?|<area shape="rect" coords="80,80,275,450" href="a" alt="A">|195|275|370|450|寬度為右界 275 減左界 80，高度才是 450 減 80。
+4|Which shape describes a round target centered at (30,40) with radius 12?||shape="circle" coords="30,40,12"|shape="circle" coords="30,40,24"|shape="rect" coords="30,40,12"|shape="circle" coords="12,30,40"|circle 依序寫中心 x、中心 y、半徑，不能寫直徑 24。
+4|Which coordinate list supplies a triangle for shape="poly"?||0,0,40,0,20,30|0,0,40,30|20,20,10|0,40,20,30,10|三個頂點要三對數字，最後會自動接回第一點。
+4|A point lies inside two overlapping linked areas. Which link takes priority?||The first matching area in document order|The last matching area|The smallest area|The one with the longest title|可點熱區重疊時先列出的匹配區優先。全圖備援應放最後。
+4|Which point lies strictly inside the circle?|<area shape="circle" coords="50,50,10" href="x" alt="X">|(53,54)|(60,60)|(50,65)|(35,50)|第一點距離為 √(3²＋4²)＝5，小於半徑 10。其餘點都超過 10。
+5|What value is read after the second write?|localStorage.setItem("theme","light");\nlocalStorage.setItem("theme","dark");\nlocalStorage.getItem("theme")|The string dark|The string light|An array of both values|null|同一儲存區內同名鍵會被後一次寫入覆蓋。
+5|Which API requests the device’s current geographic location?||Geolocation|Canvas|Notifications|Web Storage|Geolocation 用於請求位置。瀏覽器支援和使用者授權是不同條件。
+5|Why is this support test insufficient to guarantee coordinates?|if ("geolocation" in navigator) { /* request position */ }|Permission can be denied or the request can fail|It automatically grants permission|It deletes the coordinates|It checks only audio support|此式只檢查介面是否存在。拒絕授權或無法定位仍可能觸發錯誤回呼。
+5|Which expression reads longitude from a successful position callback argument p?||p.coords.longitude|p.longitude.coords|p.coords.latitude|navigator.longitude|座標位於 coords，longitude 是經度，latitude 是緯度。
+5|What is the value of result?|localStorage.setItem("n",7);\nconst result=localStorage.getItem("n")+1;|The string 71|The number 8|The number 71|null|Web Storage 取回字串，"7" 加數字 1 得 "71"。要算術相加先轉型。
+5|Which method deletes only the saved theme entry?||localStorage.removeItem("theme")|localStorage.clear()|localStorage.getItem("theme")|localStorage.setItem("theme","")|clear 清除整個儲存區，寫空字串仍會保留鍵。單鍵刪除用 removeItem。
+5|Which statement seeks to the 30-second position in a loaded seekable video v?||v.currentTime = 30|v.volume = 30|v.pause(30)|v.duration = 30|currentTime 以秒為單位。duration 是媒體總時長，volume 代表音量。
+5|Which permission status means that the user has explicitly allowed web notifications?||granted|default|denied|visible|granted 才是已允許。default 尚未明確同意，denied 表示拒絕。
+5|What is b if storage is available?|localStorage.setItem("x","A");\nconst a=localStorage.getItem("x");\nlocalStorage.removeItem("x");\nconst b=localStorage.getItem("x");|null|The string A|An empty string|The string null|鍵已移除，getItem 回傳 null。先前存在變數 a 的字串不受影響。
+5|Which storage is designed to survive a reload but remain scoped to the current tab session and origin?||sessionStorage|localStorage|A local variable|A canvas context|sessionStorage 和目前分頁工作階段相關。localStorage 通常在關閉後仍保留。
+6|Where is the lower-right boundary of this rectangle?|ctx.fillRect(10,20,90,70);|(100,90)|(90,70)|(80,50)|(10,20)|Canvas 後兩項為寬高。10＋90＝100，20＋70＝90。
+6|Which technology best fits a scalable logo with individually selectable shapes?||SVG|A raster-only canvas snapshot|JPEG|Web Storage|SVG 圖形由向量元素組成，能個別選取，也能隨顯示尺寸縮放。
+6|Why is no rectangle painted yet?|const ctx=canvas.getContext("2d");\nctx.fillStyle="red";|No drawing method was called|The color must be numeric|Canvas cannot draw rectangles|The context must be named svg|fillStyle 只改後續填色，仍需呼叫 fillRect 等方法。
+6|Which circle has a diameter of 80 and center (50,50)?||<circle cx="50" cy="50" r="40"/>|<circle x="50" y="50" r="80"/>|<circle cx="50" cy="50" r="80"/>|<circle cx="40" cy="40" r="50"/>|圓心用 cx、cy，半徑是直徑的一半。
+6|What color is the interior at (15,15) with default compositing?|ctx.fillStyle="red"; ctx.fillRect(0,0,30,30);\nctx.fillStyle="blue"; ctx.fillRect(10,10,20,20);|Blue|Red|Transparent|Purple|兩個不透明矩形都涵蓋此點。後畫的藍色蓋住原先的紅色。
+6|Which API suits frequent pixel-level updates to a bitmap drawing area?||Canvas 2D|Microdata|Geolocation|Web Storage|Canvas 的二維繪圖環境可直接繪製與更新像素內容。
+6|Which SVG attribute is misspelled for defining the coordinate system in standalone XML SVG?|<svg width="200" height="200" viewbox="0 0 100 100"></svg>|viewbox should be viewBox|width should be Width|height should be h|svg should be SVG|獨立 XML SVG 屬性名區分大小寫。正確拼法是 viewBox。
+6|Which call draws only a rectangular outline without filling its center?||ctx.strokeRect(0,0,40,20)|ctx.fillRect(0,0,40,20)|ctx.clearRect(0,0,40,20)|ctx.fillStyle="none"|strokeRect 畫外框，fillRect 填滿，clearRect 則清除該區域。

@@ -1,0 +1,52 @@
+1|What color is A under normal author rules?|<style>p{color:blue}.note{color:red}</style>\n<p class="note" style="color:green">A</p>|Green|Blue|Red|Black|同一元素的普通行內宣告勝過兩條普通樣式表規則。
+1|Which element holds internal CSS rules in the head?||<style>|<css>|<script>|<link>|style 元素裝規則。link 引用另一個檔案。
+1|Why is the color ignored?|<p style="color=red; font-size:18px">Hi</p>|Use a colon after color|Remove the quotes|Replace style with class|Add an equals sign after red|HTML 用等號指定 style，裡面的 CSS 宣告要寫 color:red。
+1|Which rule targets every paragraph and every h2 independently?||p, h2 {color:blue}|p h2 {color:blue}|p.h2 {color:blue}|.p, .h2 {color:blue}|逗號合併兩個選擇器。空格代表後代，點號找類別。
+1|Which properties apply to the text?|<style>p{color:blue;font-size:16px}</style>\n<p style="font-size:24px">X</p>|Blue, 24px|Blue, 16px|Black, 24px|Black, 16px|每個屬性分開判斷。行內只改字級，藍色保留。
+1|Which approach shares one stylesheet across twenty HTML files without copying its rules?||External CSS via link|Inline style on each body|A style element copied to every file|A class name alone|多頁連到同一檔案，修改外部 CSS 即可共用。
+1|Why does this inline declaration fail?|<p style="p {color:red}">Hi</p>|Inline style expects declarations without a selector|The p tag cannot have style|Red must be uppercase|Inline styles require a head tag|style 屬性已經指定元素，值只需 color:red。
+1|Which line correctly loads site.css?||<link rel="stylesheet" href="site.css">|<style src="site.css"></style>|<link rel="stylesheet" src="site.css">|<css href="site.css">|link 的 href 放位置，rel 說明它是樣式表。
+1|What color is the span?|<div style="color:teal"><span>A</span></div>|Teal|White|Transparent|Always black|span 沒有直接指定字色，繼承父層的 color。
+1|Which declaration wins when both selectors have equal specificity and importance?|p {color:navy} p {color:orange}|color:orange|color:navy|Both blend|Neither is valid|同一來源和層級、同權重時採最後的有效宣告。
+2|Which RGB value matches #00FF80?||rgb(0,255,128)|rgb(0,255,80)|rgb(255,0,128)|rgb(0,128,255)|拆成 00、FF、80。十六進位 80 為 8×16，即 128。
+2|Which property changes the area behind the letters?||background-color|color|font-color|font-style|背景填色用 background-color。color 控制前景。
+2|Why is the family choice ignored?|<p style="font-family=Arial">A</p>|Replace = inside the CSS with :|Put Arial before font-family|Add px to Arial|Replace p with font|應寫 font-family:Arial。HTML 屬性的第一個等號要保留。
+2|Which declaration requests a named font followed by a generic fixed-width fallback?||font-family: Consolas, monospace|font-family: monospace, Consolas|font-style: Consolas, monospace|font-family: Consolas monospace|字型依逗號順序嘗試，通用 monospace 放最後。
+2|What is the computed font size of X?|<div style="font-size:24px"><span style="font-size:75%">X</span></div>|18px|24px|75px|32px|24 乘 0.75 得 18，百分比以父字級為基準。
+2|A label needs thick upright letters. Which pair fits?||font-weight:700; font-style:normal|font-weight:400; font-style:italic|font-style:bold; font-weight:normal|font-size:700px; font-style:italic|700 通常為粗體，normal 在 font-style 代表不傾斜。
+2|Which declaration has an invalid value for its property?||font-style:700|font-weight:700|font-family:serif|font-size:12pt|數字字重應放在 font-weight。font-style 可用 italic、normal 等。
+2|Which rule gives a white foreground and pure blue background?||color:#fff; background-color:#00f|color:#00f; background-color:#fff|color:#fff; background-color:#0f0|color:#000; background-color:#00f|短碼各位重複，#fff 是白，#00f 是藍。
+2|What is the final size of X?|<div style="font-size:20px"><div style="font-size:1.5em"><span style="font-size:0.5em">X</span></div></div>|15px|10px|30px|20px|逐層換算，20×1.5 得 30，再乘 0.5 得 15。
+2|Which CSS color has equal red, green and blue channels?||#777|#707|#770|#077|#777 展開為 #777777，三通道相等呈灰階。
+2|What does the browser try first?|font-family: "Times New Roman", Arial, serif;|Times New Roman|Arial|serif|The last installed font|按宣告順序選能顯示所需字元的字型。
+2|Which value is missing a required unit for a nonzero CSS font size?||font-size:18|font-size:18px|font-size:1.2em|font-size:125%|非零數字 18 單獨寫不是有效的 font-size 長度。
+3|What normally appears on a single line in a wide window?|A<span>B</span>C|ABC|A then B then C on separate lines|Only B|A and C with a forced line break|span 預設行內，標記間也沒有空白或 br。
+3|Which element groups an image, two paragraphs and a button solely for a shared border?||div|span|em|p|div 可包區塊和行內內容。span 或 p 不能包兩個段落。
+3|What is wrong with this paragraph structure?|<p>Before<div>Middle</div>After</p>|The div causes the paragraph to close early|div must have an id|p requires a class|div has no closing tag in HTML|div 開頭會使 p 提前結束，若只包幾個字用 span。
+3|Which fragment colors only the word late without adding importance or a forced break?||Pay <span style="color:red">late</span> today|<div style="color:red">Pay late today</div>|Pay <strong style="color:red">late</strong> today|Pay <div style="color:red">late</div> today|span 只處理指定字詞，strong 另有重要性語意。
+3|How much padding is on the left?|padding: 4px 8px 12px 16px;|16px|4px|8px|12px|四個值按上、右、下、左排列。
+3|Which property creates space between text and its own border?||padding|margin|outline|font-weight|padding 在框內，margin 在框外。
+3|Why is no border visible with otherwise default styles?|<div style="border-color:red;border-width:2px">A</div>|The border style is still none|A div cannot have a border|The color needs an id|The width must be a percentage|補上 border-style:solid 才有實線。
+3|Which declaration creates a two-pixel dashed blue border?||border:2px dashed blue|border:blue 2 dashed|border-style:2px dashed blue|outline-color:blue|border 簡寫可一起設定寬度、線型與顏色。2 需要長度單位。
+3|What is the border-box width of this block?|width:100px; padding:5px 10px; border:2px solid; box-sizing:content-box;|124px|114px|120px|100px|左右各 10px 內距和 2px 框線，100＋20＋4＝124。
+3|Which change makes the declared width include padding and borders?||box-sizing:border-box|display:inline|box-sizing:content-box|margin:0|border-box 把內距與邊框計入指定寬度，margin 仍在外面。
+4|Which element matches .card.hot?|<p class="card hot">A</p><div class="card"><span class="hot">B</span></div>|Only the paragraph|Only the span|Both the paragraph and span|Only the div|沒有空格的兩個類別條件需在同一元素成立。
+4|Which attribute sets the language of just one French phrase?||lang="fr"|dir="fr"|translate="fr"|title="fr"|lang 標示語言。dir 處理方向，translate 表示是否允許翻譯。
+4|What breaks the uniqueness requirement?|<p id="tip">A</p><p id="tip">B</p>|Both paragraphs share an id|Both use p|Neither has title|The id contains letters|同一文件 id 要唯一，共用樣式可用 class。
+4|Which selector targets only the element with id="lead"?||#lead|.lead|lead|[class="lead"]|井號選 id，點號選類別，裸名稱代表元素。
+4|With default styles, what is visible?|<span hidden="false">A</span><span>B</span>|B only|A only|AB|Neither|hidden 的字串 false 不會取消隱藏，移除屬性才會顯示。
+4|Which attribute tells translation tools to preserve a product name?||translate="no"|lang="no"|dir="auto"|hidden="no"|translate=no 提示保留原文。lang=no 是語言代碼。
+4|Why does .sale not match?|<p class="item,sale">A</p>|Class names need a space separator|A p cannot have classes|The selector must be #sale|Two classes require two class attributes|逗號不是 HTML class 的分隔符，改成 class="item sale"。
+4|Which markup sets a right-to-left base direction?||<p dir="rtl">A</p>|<p dir="right">A</p>|<p lang="rtl">A</p>|<p align="rtl">A</p>|dir 接受 rtl、ltr 或 auto，並非直接填 right。
+4|What is the button's visible label before hovering?|<button title="More details" accesskey="d">Open</button>|Open|More details|d|Open More details|按鈕正文是 Open。title 是補充提示，accesskey 提供快捷鍵線索。
+4|Which attribute suggests a keyboard shortcut for an element?||accesskey|title|translate|dir|accesskey 搭配的修飾鍵依瀏覽器與系統而定。
+5|What does this display after a click?|<button data-code="007" onclick="this.textContent=this.dataset.code">Show</button>|007|7|code|Show007|dataset 讀出字串，前導零保留。textContent 賦值會取代原文字。
+5|Which handler runs when a pressed key is released?||onkeyup|onkeydown|onmouseout|onclick|keyup 在放開時發生。keydown 是按下或長按重複。
+5|Why does this button not read its parent’s ID value?|<li data-recipe-id="4"><button onclick="alert(this.dataset.recipeId)">Save</button></li>|The data attribute is on li, not the button|The value must be a number|The li needs a title|onclick cannot read data|data 屬性不繼承。可從 this.closest('li') 再讀 dataset.recipeId。
+5|Which expression reads data-user-id on element el?||el.dataset.userId|el.dataset.userid|el.dataset.dataUserId|el.dataset.user_id|去掉 data-，其餘連字號後的字母轉成大寫。
+5|What is the result if el has data-count="4"?|el.dataset.count + 1|"41"|5|4|undefined|字串與數字用 + 會串接。先用 Number 轉換才能算出 5。
+5|Which pair can highlight a label on pointer entry and restore it on exit?||onmouseover and onmouseout|onkeydown and onkeyup|onclick and onkeydown|onmouseout and onkeyup|移入與移出成對使用。只靠滑鼠事件仍要考慮鍵盤使用者。
+5|Why is the listener not called by an ordinary click?|button.addEventListener("onclick", save)|The event name should be "click"|The handler must be called immediately|The name must be "onClick"|The element needs a data attribute|onclick 是 HTML 屬性名。addEventListener 第一個參數使用 click。
+5|Which attribute stores a custom recipe identifier without making it the document id?||data-recipe-id="003"|recipe="003"|id="003"|title="003"|自訂資料以 data- 開頭，title 是提示，id 是文件識別值。
+5|Which event may repeat while a key is held down?||keydown|keyup|mouseout|mouseover|按鍵自動重複可產生多次 keydown，放開才有 keyup。
+5|Which expression retrieves the raw value using the full attribute name?||el.getAttribute("data-user-id")|el.getAttribute("userId")|el.dataset["data-user-id"]|el.getAttribute("dataset.userId")|getAttribute 要給原始 HTML 名稱，dataset 才用 userId。

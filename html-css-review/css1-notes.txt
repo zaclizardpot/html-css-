@@ -1,0 +1,80 @@
+CSS 的工作與演進|introduction-to-css
+CSS 是 Cascading Style Sheets。先判斷需求在改內容、外觀，還是操作行為。
+分工|HTML 建立結構，CSS 控制字型、色彩、間距與版面，JavaScript 處理事件與資料。|把字放大不會讓 p 變成 h1，改成紅色也不會自動產生警告語意。
+為何分離|共用規則能維持多頁一致，讓改版和維護更容易。響應式設計可依可用空間調整版面。|CSS 也能表達滑鼠狀態與動畫，不必把所有外觀變化都歸給 JavaScript。
+歷史速記|早期 HTML 偏重文件，將樣式混入標記會造成重複。Håkon Wium Lie、Bert Bos 參與 CSS 發展，W3C 於 1996 發布 CSS1，1998 發布 CSS2。|CSS3 起各功能模組分開演進。不同模組可以有不同 Level，不能推論整套 CSS 同時升版。
+> p { color: teal; font-weight: bold; }
+= 下方段落變為粗體、藍綠色，文字本身沒有更換。
+! Cascading 表示多條樣式規則需要決定勝出的值，並不表示整頁永遠只採最後一條規則。
+#三種引入方式|including-css-in-a-web-page
+看作用範圍。單一元素、單一頁面、整個網站，分別對應三種常見寫法。
+Inline 行內|寫在開始標籤的 style 屬性，例如 <p style="color:red">。|適合單點測試。只有宣告，不要在屬性中再放選擇器。大量重複會難以維護。
+Internal 內部|在 head 的 <style> 寫完整規則，適合單頁共用或單頁特殊樣式。|換頁不會自動沿用。不要把 style 元素和 style 屬性混為一談。
+External 外部|在 head 寫 <link rel="stylesheet" href="css/main.css">，多頁可共用且可快取。|需載入檔案，連結錯誤會少掉樣式。使用 href 而非 src。HTML5 通常可省略 type="text/css"。
+> <style>p { color: navy; }</style>\n<p style="color: tomato">A</p><p>B</p>
+= A 的普通行內字色覆蓋內部規則，B 套用深藍。外部與內部樣式表之間沒有固定的優先順序。
+! style="color: red" 是 HTML 屬性。外部 .css 檔直接寫規則，不包 <style>。
+#從建立檔案到除錯|creating-and-organizing-external-stylesheets-1
+把教材十一個步驟分成四段。情境題先判斷問題出在載入、選取、宣告或覆蓋。
+規劃與建檔|先決定版面、色彩和字型，再用編輯器或 IDE 建專案資料夾與 .css 純文字檔。|確認檔案不是 main.css.txt。對照 HTML 的 class 和 CSS 選擇器，例如 .nav li 選導覽內的清單項。
+撰寫與響應式|先寫基本規則，再以 media query 因應螢幕寬度。|max-width:600px 包含 600，判斷的是視窗 CSS 像素，不是實體螢幕解析度。
+最佳化與部署|minify 移除多餘空白等以縮小檔案。保留易讀原始檔，部署時上傳樣式與所需資源。|在 HTML 連結正確的部署路徑。壓縮不會自動修復選擇器或拼字。
+測試與維護|Network 查樣式表是否成功下載，Elements 的 Styles 查匹配及被覆蓋規則，Computed 看最後值。|跨瀏覽器與不同寬度檢查，修正後再測，定期清理重複樣式與失效路徑。
+> .nav { color: navy; }\n@media (max-width: 600px) { .nav { color: tomato; } }
+= 600px 以下含邊界時，兩條都匹配，後者勝出。601px 時只剩深藍。
+! 若所有樣式都消失，先查檔案。若只有一個元素不對，先查選擇器和覆蓋關係。
+#檔案組織與相對路徑|css-files-and-directories-1
+檔案怎麼拆取決於重用範圍。把檔名拆開並不會自動隔離選擇器。
+分區檔案|about、services、contact 各有自己的 CSS，適合分工與按需載入。|可能重複共用規則，載入多檔也要留意順序。about.css 裡的 p 仍可能選中整頁段落。
+全域檔案|所有頁面共用 main.css，方便集中調整色彩、字型與導覽。|專案變大時可能載入用不到的規則，改動一條規則也可能波及其他頁面。
+混合架構|共通樣式先載入，再載入頁面專用檔。圖片、字型、腳本可各有資料夾。|同權重時後寫的宣告可改掉共用設定。若共用規則權重更高，就不能只看順序。
+路徑推算|HTML 的 href 通常以該文件所在位置為基準。外部 CSS 裡的 url() 則相對於該 CSS 檔。|../ 退一層，開頭 / 從網站根目錄算。部署後要留意路徑大小寫。
+> <!-- /about/about.html -->\n<link rel="stylesheet" href="../css/main.css">\n<link rel="stylesheet" href="about.css">
+= 第一個檔案在 /css/main.css，第二個在 /about/about.css。若前者用 url("../fonts/a.woff")，字型位置為 /fonts/a.woff。
+! 不要把網站資料夾誤當電腦磁碟路徑。每一條相對路徑都要先找出引用它的檔案。
+#拆解規則與宣告|css-syntax
+先圈大括號前面的 selector，再逐項讀 property 和 value。這是辨錯題最常用的順序。
+Rule 規則|選擇器加上大括號內的宣告區塊構成一般 CSS 規則。|p 是元素，.p 是 class，#p 是 id。三個選擇器不等價。
+Declaration 宣告|color: navy 中 color 是屬性，navy 是值。冒號配對，分號分隔宣告。|最後一項的分號通常可省，仍建議保留。中間少分號可能使相鄰設定一起失效。
+值與單位|font-size:18px 調字級，color 改前景，background-color 改背景。|非零字級通常要單位。無效宣告通常被略過，其他有效宣告仍可生效。
+群組選擇器|h1, p 讓兩種元素共用規則，減少重複。|.card p 只選 card 內的 p。p.card 則要 p 自己帶 card 類別。
+> h2, p { color: #105d57; font-size: 18px; }\np { color: #a34025; }
+= h2 和 p 都是 18px。後面的 p 只改段落顏色，標題仍是藍綠色。
+! font-size=18px 是錯誤 CSS。等號可出現在 HTML 屬性或 CSS 屬性選擇器，宣告內要用冒號。
+#註解與暫停規則|css-comments
+讀碼前先把註解視為不執行的部分，再判斷剩餘宣告。
+註解語法|/* 說明 */ 可跨行，也能接在一個宣告後面。|一般 CSS 不用 //，HTML 註解則是 <!-- -->。不要混用。
+暫停設定|將一項宣告或整條規則包起來，可對比停用前後的畫面。|只包住一項時，其他宣告照常運作。未關閉的註解可能吞掉檔案後續內容。
+維護與協作|用註解標出分區、特殊相容性原因與待辦，方便交接與除錯。|註解不能巢狀。遇到第一個 */ 就結束。原始檔可被查看，別放機密資訊。
+> p { color: navy; /* color: red; */ font-size: 20px; }
+= 紅色宣告被忽略，顯示 20px 的深藍段落。
+! 註解是一段文字，不會隱藏 HTML 元素。註解掉 CSS 規則只會移除該規則的效果。
+#選擇器與元素關係|targeting-html-elements-with-selectors
+先由最右側找候選元素，再往左看祖先或兄弟條件。中間有沒有空格往往決定答案。
+元素、類別、ID|p 選全部段落，.note 可跨標籤重用，#lead 對應文件內唯一的 id。|p.note 同時要求兩個條件。p, .note 表示符合其中任一條件。
+屬性存在與相等|[data-highlight] 只要屬性存在就符合，即使值是 "false"。[data-highlight="true"] 才要求指定值。|不要把字串 false 當成不存在。也能在前面加元素限制，例如 input[type="email"]。
+屬性片段|[href*="lab"] 包含 lab，[href^="https"] 以 https 開頭，[href$=".pdf"] 以 .pdf 結尾。|比對屬性文字。a.pdf?v=2 包含 .pdf，但結尾是 2。
+偽類 pseudo-class|a:hover 看滑鼠狀態，input:focus 看焦點，li:first-child 要求自己是父層第一個元素子節點。|單冒號通常描述元素狀態或位置。第一個 li 不一定是父層第一個元素。
+偽元素 pseudo-element|p::before 和 p::after 可用 content 在內容前後產生裝飾，::first-letter 可設首字樣式。|雙冒號針對元素的一部分。產生的裝飾文字沒有改寫 HTML 原始文字。
+組合器 combinator|空格選任意深度後代，> 限直接子元素，+ 限同父層且緊接在後的元素。|延伸：~ 選同父層後方所有符合的兄弟。A + B 實際選的是 B。
+> <div class="box"><p>A</p><section><p>B</p></section><p>C</p></div>\n.box > p { color: teal; }\nsection + p { font-weight: bold; }
+= A、C 是直接子元素，皆為藍綠色。B 隔了一層 section。只有 C 緊接 section，因此 C 另外加粗。
+! 把 > 改成空格後 B 也會變色。若把 + 改成空格，粗體目標則變成 section 內的 B。
+#層疊、權重與繼承|the-css-cascade-specificity-and-inheritance
+先看直接套在元素上的有效宣告，逐個屬性比較。以下假設一般作者樣式在同一層，沒有動畫或轉場。
+Cascade 層疊|先排除沒有命中或條件不成立的規則，再看重要性、權重，平手才看原始順序。|外部檔、內部 style 都可贏。下載完成時間不是 CSS 的書寫順序。
+Specificity 權重|依序數 ID、class／屬性／偽類、元素／偽元素。三欄由左至右比，第一個不同的欄位決勝。|#a 為 (1,0,0)，p.x:hover 為 (0,2,1)。空格、>、+ 不加分。普通行內樣式通常勝過普通作者規則。
+Inheritance 繼承|子元素沒有自己的設定時，color、字型等通常繼承。border、margin、padding 通常不繼承。|父層即使靠 ID 得到紅色，子層自己有 p {color:blue} 仍採藍色。不要跨父子直接比權重。
+明確覆寫|inherit 要求採父層計算值，即使本來不繼承也可指定。延伸：initial 回到該屬性初始值。|父元素和子元素看起來背景相同，也可能只是子元素背景透明。
+!important|放在某個值後面、分號前面。相同來源與層內，重要宣告勝普通宣告。|只影響該項，兩邊都有時再比權重。能用合理選擇器和載入順序解決就少用，必要時註解原因。
+> <p id="msg" class="warn">A <span>B</span></p>\n#msg { color: navy; font-size: 20px; }\n.warn { color: tomato !important; }\nspan { color: teal; }
+= A 用重要宣告的番茄紅。B 有直接指定的藍綠色，沒有繼承紅色。兩者都使用 20px，因為 span 沒有另設字級。
+! 遇到 important 不要整條規則都判贏。先把 color 與 font-size 分開，再分別比較。
+#檢查 AI 產生的 CSS|module-1-completion
+先預測改動範圍，再看結果。工具生成的選擇器可能過寬，也可能因為過度依賴頁面結構而很容易失效。
+辨認過寬|只要改一張卡片的按鈕，button 卻會影響頁面所有按鈕。|為目標加有意義的 class，確認其他元件沒有一起改色。
+辨認過窄|#page > main > div > p 依賴固定層級，增加容器後就可能失效。|使用能描述用途的穩定類別。避免為了壓過既有 CSS 而堆疊 ID 和 !important。
+驗證流程|先檢查載入與匹配，再查層疊與繼承，接著測不同寬度和焦點狀態。|要求工具說明規則的作用範圍，再用瀏覽器核對。後續學習排版與響應式設計仍要靠這些基礎。
+> <button class="buy">購買</button><button>取消</button>\n.buy { background-color: teal; color: white; }
+= 只影響購買按鈕。把 .buy 改成 button，兩個按鈕都會改色，超出需求。
+! 若修改後只有範例頁面正確，還需檢查共用樣式表的其他頁面。遇到失效先查原因，再決定要不要改權重。

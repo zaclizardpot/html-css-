@@ -1,0 +1,66 @@
+分頁小圖示與資源路徑|1
+Favicon 是瀏覽器用來辨認網站的小圖示，常見於分頁、書籤、歷史紀錄等位置。題幹若只想在正文顯示圖片，回到 img。
+<link>|在 head 宣告目前文件與外部資源的關係。圖示用 rel="icon"，外部樣式表用 rel="stylesheet"。|link 是空元素。圖示用 href，不用 src。title 元素另負責分頁上的文字。
+href|相對路徑依文件基準網址解析。href="/favicon.ico" 從網站根目錄找，href="favicon.ico" 從目前目錄找。|教材建議放根目錄，方便瀏覽器尋找。明確指定正確 href 時，也能放在其他目錄。
+type|提示 MIME 格式。教材 ICO 用 image/x-icon，PNG 用 image/png。|副檔名與 MIME 要一致。只改 type 不會改變檔案內容，也不會把 JPEG 轉成 PNG。
+sizes|描述候選圖示實際提供的尺寸，常見 16x16、32x32，以空白分隔多組。|用英文字母 x，不加 px。可縮放圖示可用 any。它不會自動製造多張尺寸不同的點陣圖。
+多個候選圖示|可以放多個 link 供不同需求選擇。ICO 能包含多個尺寸，獨立 PNG 可各指向對應檔案。|小尺寸簡化圖案、提高對比，避免文字縮到難以辨識。不同裝置不一定選同一個候選。
+> <head>\n  <title>我的筆記</title>\n  <link rel="icon" href="/icons/a.png" type="image/png" sizes="16x16">\n  <link rel="icon" href="/icons/b.png" type="image/png" sizes="32x32">\n</head>
+= 分頁文字來自 title。若需要精確的 32×32 PNG，第二個候選吻合。兩條 link 都不會直接在 body 顯示圖。
+! <a rel="icon"> 不等於文件內的圖示宣告。看到 favicon 先找 head 內的 link，再核對 rel、href、type 和 sizes。
+#內嵌頁面與 sandbox 限制|2
+想在目前頁面中放另一個可瀏覽的文件，選 iframe。要單純開啟網址用 a，要播放自己持有的影音檔用 video 或 audio。
+<iframe>|建立巢狀瀏覽環境，常用於地圖、外部影片播放器或另一份網頁。|src 放嵌入網址，使用成對標籤。影片服務通常要提供專用 embed 網址。目標網站也可能拒絕被嵌入。
+title、name|title 說明嵌入內容，方便讀屏使用者辨認。延伸：name 為這個瀏覽環境命名。|<a target="viewer"> 可把目標開在 name="viewer" 的 iframe。title 不負責導向。
+width、height|HTML 尺寸屬性用像素整數。教材示範 width="100%" 表示跟隨父層寬度，現行寫法宜改 CSS width:100%。|只改寬度、固定 height="315" 不會保證長寬比。可用 CSS aspect-ratio:16/9 搭配自動高度。
+frameborder、scrolling|舊例 frameborder="0" 移除框線。scrolling 的 yes、no、auto 是舊式捲動提示。|兩者已過時。外框改用 CSS border:0。內頁捲動常須由內頁本身的樣式與內容控制。
+allowfullscreen|允許嵌入內容請求全螢幕顯示。|布林屬性。出現不代表頁面載入後自動切全螢幕，還會受瀏覽器與權限政策影響。
+sandbox|只寫 sandbox 或 sandbox="" 會套用一組限制。加入以空白分隔的 allow-* 值才能放寬指定項目。|allow-scripts 允許執行腳本，allow-forms 放寬表單提交，allow-popups 放寬彈出視窗。只寫 allow-scripts 不會一併允許表單。
+> <iframe src="demo.html" title="課程範例" sandbox="allow-scripts allow-popups"\n  style="width:100%;aspect-ratio:16/9;border:0" allowfullscreen></iframe>
+= 可執行腳本，sandbox 也放寬了彈出視窗限制，但沒有放寬表單提交。父層內容寬 640px 且高度由 16:9 推算時，高度是 360px。
+! sandbox="false" 不代表解除限制。題目問仍被擋的功能，逐一比對實際列出的權限。不要把 sandbox 清單當封鎖名單。
+#字元參照、保留符號與 Emoji|3
+先分辨 HTML 文字、HTML 字元參照與 JavaScript 字串。讀結果時只解析一次。&amp;lt; 在文字中顯示 &lt;，不會再變成小於號。
+具名參照|&lt; → <，&gt; → >，&amp; → &，&quot; → "，&apos; → '。|& 開始、分號結束。屬性值用雙引號包住時，可以用 &quot; 放入字面的雙引號。
+符號速查|&copy; ©、&reg; ®、&trade; ™、&hearts; ♥、&starf; ★。|&check; ✓、&larr; ←、&rarr; →、&hellip; …。符號按名稱辨認，避免把左右方向記反。
+十進位與十六進位|&#65; 與 &#x41; 都是 A。x 表示後面採十六進位。|Unicode 記法 U+0041 是碼位名稱。直接寫在 HTML 正文通常顯示這串文字，並不自動轉換。
+UTF-8 與表情|檔案真正用 UTF-8 儲存且正確宣告後，可直接輸入 😄，也可寫 &#128516; 或 &#x1F604;。|外觀依裝置字型而異。數字參照使用完整碼位，不要把 JavaScript 的兩段 UTF-16 代理碼直接當成兩個 HTML 數字參照。
+常見 Emoji|😂 用 &#128514;，😍 用 &#128525;，🤔 用 &#129300;。紅心 ❤️ 可寫 &#10084;&#65039;。|後面的 65039 是變體選擇符，提示以表情樣式顯示。它不是第二顆心。
+教材勘誤|拍手 👏 為 U+1F44F，即 &#128079;。舉雙手 🙌 為 U+1F64C，即 &#128588;。|教材熱門表情段落把兩者混在一起。依實際碼位判斷，JavaScript 的 \uD83D\uDE4C 對應 🙌。
+> <p>&lt;em&gt;Hi&lt;/em&gt; &amp; &#x41; &rarr; &#128514;</p>\n<p>&amp;lt; &copy; &starf;</p>
+= 第一段顯示字面上的 <em>Hi</em> & A → 😂。Hi 不會因此變成斜體。第二段顯示 &lt; © ★。
+! 直接寫 <em>Hi</em> 才會被當成強調元素。若要顯示整組標籤，連尖括號也要寫成文字參照。
+#圖片熱區與座標推算|4
+一張圖片的不同區域前往不同網址，先找 img 的 usemap，再找對應的 map，最後逐個檢查 area 的 shape、coords、href 和 alt。
+<img usemap>|src 是實際顯示的圖片，usemap="#doors" 指向同一文件內的熱區定義。|usemap 放在 img。整張圖只連一個網址通常直接用 a 包 img 即可。
+<map name>|name="doors" 與 usemap="#doors" 配對。map 內含各個 area。|name 不加 #。若也指定 id，兩者值要相同。不要只設 id 而漏掉 name。
+<area>|單一熱區，空元素。href 是目的地，alt 說明動作或目的地，title 可補充提示。|座標從圖的左上角算，x 向右增加，y 向下增加。題目沒有縮放時直接比較數值。
+rect|coords="x1,y1,x2,y2" 代表左上與右下。寬為 x2−x1，高為 y2−y1。|四個數字不是 x、y、寬、高。判斷點是否落在內部時，兩個方向都得符合。
+circle、poly|延伸：circle 用圓心 x、y 和半徑 r。poly 用多組 x、y 頂點，最後自動連回第一點。|圓內判斷用 (x−cx)²＋(y−cy)² 與 r² 比較。多邊形至少三個頂點、六個數字。
+default 與尺寸|延伸：shape="default" 可作最後的全圖備援，不指定 coords。重疊的可點區域依文件順序先匹配者優先。|若圖片會縮放要重新檢查熱區位置。可用圖像地圖產生工具取點，再實測各區域與空隙。
+> <img src="doors.jpg" alt="兩扇門" usemap="#doors">\n<map name="doors">\n  <area shape="rect" coords="80,80,275,450" href="a.html" alt="左門">\n  <area shape="rect" coords="540,75,745,460" href="b.html" alt="右門">\n</map>
+= 點 (100,200) 進入左門，(600,200) 進入右門，(400,200) 在兩門之間沒有連結。第一個矩形寬 195、高 370。
+! (100,50) 的 x 在左門範圍，y 卻低於起點 80，仍在矩形上方。光看 x 不夠。
+#瀏覽器 API 與執行結果|5
+API 是程式呼叫瀏覽器功能的介面。題目常把「支援此功能」「取得權限」「收到成功結果」三件事混在一起。
+Geolocation|navigator.geolocation.getCurrentPosition(success, error) 請求目前位置。一般需安全環境與使用者授權。|檢查 "geolocation" in navigator 只知道支援情況。拒絕、逾時或無法定位都可能失敗。
+position.coords|成功後從回呼參數讀 position.coords.latitude 緯度與 longitude 經度。|位置結果非同步返回。呼叫後緊接的普通程式可能比回呼先執行。不能把函式回傳值當成座標物件。
+影音 API|audio、video 是媒體元素，controls 提供原生操作。JavaScript 可呼叫 play()、pause() 或改 currentTime。|currentTime 單位為秒。volume 範圍是 0 到 1。play() 可能受自動播放政策限制，呼叫不保證成功。
+Web Storage|localStorage 保存同來源的字串鍵值，通常重開瀏覽器仍可讀，直到被清除。延伸：sessionStorage 通常限同來源的分頁工作階段。|重新整理與關閉分頁不同。不同來源不能直接共用資料。使用者設定也可能禁止儲存。
+setItem / getItem|setItem(key,value) 同名覆寫。getItem(key) 取出字串，找不到為 null。|removeItem(key) 移除單一鍵，clear() 清除該儲存區。要數值運算先轉型。結構化資料可用 JSON.stringify 和 JSON.parse。
+Notifications|在頁面以外顯示系統通知，通常需安全環境和通知許可。應在使用者操作後詢問。|granted、denied、default 分別表示已允許、已拒絕、尚未明確同意。不同於頁面中的 alert，也不保證關閉網頁後仍持續運作。
+Canvas API|用腳本取得畫布繪圖環境，畫形狀、圖片、文字或逐幀變更像素。|canvas 標籤只留出畫布。要實際看到圖案還需繪圖指令。API 題先看是否真的呼叫繪製方法。
+> localStorage.setItem("theme", "light")\nlocalStorage.setItem("theme", "dark")\nconst a = localStorage.getItem("theme")\nlocalStorage.removeItem("theme")\nconst b = localStorage.getItem("theme")
+= 第二行覆蓋同名鍵，a 為字串 "dark"。移除鍵後 b 為 null，已讀出的 a 不會跟著變。此例的結果用模擬顯示，不會清除你的作答資料。
+! 儲存數字 7，讀回來是字串 "7"。直接加 1 得到 "71"，Number(value) + 1 才得到 8。
+#Canvas 與 SVG 圖形判讀|6,5
+先看繪圖模型。Canvas 是點陣畫布，使用腳本改像素。SVG 是向量描述，圓、線、矩形各自可作為文件中的元素。
+<canvas>|width、height 設定畫布內部尺寸。getContext("2d") 取得平面繪圖環境。|只用 CSS 拉大顯示可能模糊。延伸：省略內部尺寸時預設 300×150。一般原點在左上角。
+fillStyle / fillRect|fillStyle 設定後續填色。fillRect(x,y,w,h) 從左上點向右和向下繪製正寬高矩形。|後兩個值是寬和高。改 fillStyle 不會重塗舊圖。重疊時一般後畫的不透明像素會蓋住先畫的。
+strokeRect / clearRect|延伸：strokeRect 只畫外框，clearRect 清除矩形範圍。|Canvas 沒有為每個 fillRect 保留一個 HTML 節點。要移動物件通常需要清除、重畫。
+<svg>|width、height 指顯示區域。向量圖形依數學描述重新繪製，適合標誌、圖示和插畫。|延伸：viewBox="0 0 100 100" 定義內部座標範圍，可映射到不同顯示尺寸，大小寫要正確。
+<circle>|cx、cy 是圓心，r 是半徑。fill 是填色，stroke 是輪廓，stroke-width 控制線寬。|不計框線時，左右界是 cx±r，上下界是 cy±r。只有外框要寫 fill="none" 並指定 stroke。
+如何選擇|大量逐幀變化、像素操作常選 Canvas。要縮放清晰或用 CSS 個別選取形狀，通常選 SVG。|兩者都能互動、繪圖或做動畫。題目若說只有其中之一能動，先檢查敘述是否過度絕對。
+> <canvas id="stage" width="300" height="200"></canvas>\n<script>\n  const ctx = document.getElementById("stage").getContext("2d");\n  ctx.fillStyle = "black";\n  ctx.fillRect(10, 10, 200, 100);\n</script>\n<svg width="100" height="100">\n  <circle cx="50" cy="50" r="40" fill="black"/>\n</svg>
+= Canvas 矩形從 (10,10) 到右下邊界 (210,110)，寬 200、高 100。SVG 圓的直徑是 80，邊界從 10 到 90，四邊各留 10。
+! 熱區 rect 給兩個角，Canvas fillRect 給一個角加寬高，SVG circle 給圓心與半徑。遇到同樣四個數字先確認是哪一種語法。

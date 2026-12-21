@@ -1,0 +1,63 @@
+頁面區域與可展開內容|1,5
+判斷元素時先遮掉 CSS。即使拿掉顏色、邊框與定位，讀者或讀屏軟體還能不能辨認出導覽、正文、文章和補充資料？
+<header>、<footer>|前者放頁面或文章的介紹、標題和導覽，後者放作者、版權、聯絡或結尾資訊。|一頁可有多篇 article，各有自己的 header、footer。head 裝文件資訊，不能拿來替代可見的頁首。
+<nav>|導向其他頁面或同頁主要區段的導覽群組，如主選單、目錄。|不是每個連結都要包 nav。多組導覽可用 aria-label="主選單" 等可區分的名稱。
+<main>|這一頁特有的核心內容，排除各頁重複的導覽與版權資訊。|通常一頁只有一個未隱藏的 main。不要放進 article、aside、footer、header 或 nav 內。
+<article>|拿出來單獨閱讀仍有完整意義，如一篇新聞、商品評論、論壇貼文。|可包含多個 section。想判斷時問「單獨轉貼這塊還說得通嗎？」。
+<section>|依主題切分，可用自己的標題概括，如研究中的方法與結果。|通常配 h2、h3 等標題。只為套樣式或排版，選 div 就好。
+<aside>|與主文有關但不是閱讀主線，如延伸閱讀、背景小知識。|判斷依據是內容關係，非畫面左右位置。側邊的主選單仍可能是 nav。
+<figure>、<figcaption>|可獨立引用的照片、圖表或程式清單配說明。figcaption 為整組內容命名。|figcaption 放在 figure 第一或最後一個子位置，最多一個。圖片 alt 仍要考慮圖本身的等效資訊。
+<details>、<summary>|原生展開區塊適合 FAQ。summary 放在 details 開頭，提供可點擊標籤。|open 寫在 details 上便預設展開。open="false" 也視為存在。summary 不是表格標題。
+> <article>\n  <header><h2>實驗記錄</h2></header>\n  <section><h3>結果</h3><p>樣本數 20</p></section>\n  <details><summary>查看計算</summary>12 + 8 = 20</details>\n  <footer>王同學</footer>\n</article>
+= 文章初始看得到標題、結果、查看計算與作者，算式要展開才出現。移除樣式後，文章和內部小節的關係仍可辨認。
+! 若題目問「整頁主內容」選 main，「能獨立發表的內容」選 article，「文章裡的一個主題」選 section。三者可同頁共存。
+#行內語意、術語與修訂|1,2
+同樣看起來是斜體，可能是語氣、作品名或被定義的詞。選項差異常在標籤是否傳達正確意義，以及屬性內是否給了可供程式處理的值。
+<em>、<strong>、<mark>|重讀某個詞用 em，警告或重要內容用 strong，當下搜尋命中用 mark。|三者都能套 CSS，不能只看預設斜體、粗體或黃底推論用途。
+<q>、<cite>|引述短句用 q，報告、歌曲或書籍的名稱用 cite。|<q cite="來源網址"> 的屬性不會印出網址。書名不需放進 q。
+<dfn>|標記在這一處被定義的術語，解釋文字留在附近的段落中。|通常只包詞本身。可包 abbr，清楚交代縮寫和定義。
+<abbr>|標示縮寫或首字母簡稱。title 若有寫，放完整展開名稱。|完整名稱最好在正文首次出現時交代，手機或鍵盤讀者不一定能看到懸浮提示。
+<data>|可見的商品名搭配機器可讀代碼，如 <data value="P07">鉛筆</data>。|value 是對應值。若資料代表日期、時間或時長，優先 time。data-* 則是元素額外的自訂屬性。
+<time>|中文日期、時刻可讓人閱讀，datetime 放規範格式供機器解析。|日期寫 YYYY-MM-DD。若元素文字本身是合法時間字串，可不另外寫 datetime。
+<code>、<del>、<ins>|依序表示程式碼、刪除內容、新增內容。修訂前後的文字通常都還看得到。|del 和 ins 可用 datetime 記錄時間，cite 指向說明。單純底線並不表示新增。
+> <p><dfn><abbr title="Cascading Style Sheets">CSS</abbr></dfn> 是描述網頁外觀的樣式語言。</p>\n<p><time datetime="2026-12-21">十二月二十一日</time>更新：<del>週一</del> <ins>週二</ins></p>
+= 第一行在定義 CSS，title 補全名。第二行畫面讀到中文日期；程式可以讀出 2026-12-21。週一與週二分別表示被替換和新加入的內容。
+! <time value="2026-12-21"> 用錯屬性。time 看 datetime，data 看 value，abbr 的完整名稱看 title。
+#Microformats、Microdata 與 Schema.org|2
+兩段程式看起來可能都只顯示姓名和信箱。題目問機器如何知道「這是某人的名字」，就要檢查 class 或 item 系列屬性。
+Microformats|沿用現有 HTML class 的約定標示資料。教材使用傳統 hCard，在外層放 class="vcard"。|這些名稱本身不會自動產生 CSS。任意把 class 取為 blue 也不代表既有微格式。
+hCard 個人資訊|fn 為完整姓名，org 是機構，title 為職稱，tel 和 email 表電話與電子郵件。|class="title" 是分類字串，和 title="提示" 或 head 裡的 title 元素不同。
+hCard 地址|adr 包地址，street-address 放街道，locality 放城市，region 放地區，postal-code 放郵遞區號。|部分名稱有連字號，不能把 street-address 拆成兩個獨立 class。
+itemscope|開啟一筆 Microdata 項目的範圍。內部的 itemprop 在該範圍下描述這個實體。|布林屬性，不用把 Person 寫成 itemscope 的值。可搭配 itemtype。
+itemtype|指定實體的類型，例如 https://schema.org/Person。|放在帶有 itemscope 的同一元素。Schema.org 是定義類別與屬性名稱的詞彙表。
+itemprop|標出某項特徵，如 name、jobTitle、email。|一般 span 讀文字，a 讀 href，img 讀 src。延伸：meta 讀 content，time 有 datetime 時讀該值。
+資料與效果|搜尋服務可利用結構化資料辨認人、產品或事件。微格式靠 class，Microdata 靠專屬屬性。|不能保證搜尋排名或顯示特定樣式。格式正確和畫面漂亮是不同檢查。
+> <div itemscope itemtype="https://schema.org/Person">\n  <span itemprop="name">Lin</span>\n  <span itemprop="jobTitle">Designer</span>\n  <a itemprop="email" href="mailto:lin@example.org">寄信</a>\n</div>
+= 畫面是 Lin、Designer 和「寄信」。Microdata 把前兩個字串對應到姓名和職稱，email 的資料取自 href。若改用教材的 hCard，外層用 vcard，姓名用 fn。
+! itemtype="name" 與 itemprop="Person" 顛倒了。先找範圍，再找實體類型，最後看每個欄位。
+#WCAG 四原則與實作判斷|3,4
+Web Content Accessibility Guidelines 關注不同視覺、聽覺、動作與認知需求。遇到情境題，先找使用者在哪個環節遇到障礙。
+Perceivable 可感知|看不到圖、聽不到旁白、字與背景太接近。提供等效文字、字幕、逐字稿與足夠對比。|錯誤欄位只用紅框可能漏掉資訊，另加文字提示。裝飾圖用 alt=""；功能圖說明動作。
+Operable 可操作|不靠滑鼠也能走完整個流程。可見焦點、合理 Tab 順序、可離開控制項及足夠時間都重要。|連結常用 Enter，按鈕可用 Enter 或空白鍵。僅在游標懸停時提供功能會漏掉鍵盤使用者。
+Understandable 可理解|清楚文字、可預期的導覽、清楚欄位說明與具體修正方法。|告知「日期請輸入年、月、日」比只寫 invalid 有用。欄位需有關聯的 label。
+Robust 穩健|讓不同瀏覽器、輔助科技能可靠讀出元素的名稱、角色和目前值。|優先原生元素。自製元件要檢查狀態是否正確暴露，不能只看外觀。
+A、AA、AAA|WCAG 2.2 的符合等級逐層累積。AA 包含 A 與 AA，AAA 再加入更高要求。|A 是起點；AA 是常見目標。四原則不是四種等級，自動檢測的分數也不等於符合等級。
+對比與文字|延伸：WCAG AA 一般文字常用最低 4.5:1，大字 3:1。選可辨識字型，檢查放大後是否裁切。|大字常以至少 18pt 或粗體 14pt 判定。先看是否屬一般文字，再比較數值。
+標題、連結與多媒體|標題依內容層級安排，描述連結目的，例如「下載實驗講義」。影片提供字幕，純音訊提供等效文字。|字幕應含理解所需的聲音資訊。連結在脫離上下文後仍易辨認，有助讀屏導覽。
+> <label for="mail">電子郵件</label>\n<input id="mail" type="email" aria-describedby="hint">\n<p id="hint">格式範例：name@example.org</p>
+= label 提供可存取名稱。提示段落補充格式，透過 aria-describedby 連回欄位。用 Tab 聚焦時，輔助科技能取得名稱及說明。
+! 能用 Tab 選到控制項不代表已經能操作。還要測試啟動、焦點移動、離開與修正錯誤的完整流程。
+#ARIA、測試工具與 HTML 最佳實務|4,5,3
+Accessible Rich Internet Applications 補足互動元件的語意。判斷題目時分開檢查「角色是什麼」「目前狀態」「實際能做什麼」。
+role 與原生元素|button、帶 href 的 a、h2 已經有按鈕、連結、標題角色。再寫相同 role 通常多餘。|div role="button" 不會自動取得焦點、鍵盤行為或按鈕外觀。能用原生 button 就先用它。
+aria-label、aria-labelledby|前者直接寫名稱，後者引用頁上提供名稱的元素 id。aria-describedby 則提供說明。|ID 參照不加 #。已有清楚的原生標籤時不需額外覆蓋名稱，圖示按鈕可補 aria-label。
+aria-expanded|設在控制展開的按鈕上。true 表示已展開，false 表示收起。aria-controls 可指向受控區塊。|ARIA 狀態不負責開關內容。變更畫面時要同步更新狀態，避免讀屏與視覺結果不同。
+aria-checked|自訂核取方塊可用 true、false 或 mixed 表達狀態。|原生 checkbox 優先使用 checked 屬性及目前的 checked 狀態。布林 checked="false" 仍預選，aria-checked="false" 表未勾。
+aria-hidden|true 將這段內容及子樹從無障礙樹排除，適合重複裝飾。|不會自動從畫面移除，也不該藏掉仍可聚焦的按鈕。後代設 false 不能抵銷祖先的 true。
+評估流程|先定 WCAG 等級，再以自動掃描找出明顯缺失，逐項人工檢查、修正與複測。|Chrome DevTools 或 Firefox Inspector 的 Accessibility 面板可檢查名稱與角色。WebAIM 可檢測色彩對比。
+實際使用測試|Windows 可用 NVDA，macOS、iOS 可用 VoiceOver。另用 Tab、Shift+Tab、Enter 和空白鍵測完整流程。|找不同需求的使用者實測。工具無法代替對 alt 品質或操作是否易懂的判斷。更新後持續回測。
+乾淨的 HTML|保持縮排一致，標籤與屬性名慣用小寫，以註解說明複雜處，使用可理解的 id 與 class，head 指定 UTF-8。|HTML 文字模式容許大小寫，不表示 class 值能任意改大小寫。用驗證器查巢狀、非法屬性及重複 id。
+分離內容與樣式|移除 center、font、strike 等舊標籤。用 CSS 控制對齊、字型與間距，避免一串 br。壓縮圖片並提供適切 alt。|修訂刪除用 del，過期資訊可用 s。跨瀏覽器、手機和桌機測試版面與操作，定期核對標準更新。
+> <button aria-expanded="false" aria-controls="help">說明</button>\n<p id="help" hidden>先選一個單元。</p>
+= 按鈕已有名稱「說明」，宣告收起，段落也隱藏。這段尚未綁定行為。按一下不會自己切換，須同步調整 hidden 與 aria-expanded，或改用 details 和 summary。
+! 看到「顯示正常，讀屏卻說還沒展開」先查 aria-expanded。若讀屏找不到可見按鈕，還要往上查祖先的 aria-hidden。
