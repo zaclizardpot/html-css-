@@ -19,12 +19,25 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#153944;color:#edfffb
 .guide .live{background:#f6faf9;font-size:16px}.live small,.live label{display:block;margin:6px 0}.live input:is([type=checkbox],[type=radio]){width:auto;margin:0 7px;accent-color:#105d57}.live input[type=range]{accent-color:#105d57}.live output{background:#e1f1eb;padding:10px 14px;margin:10px 0;border-radius:8px;overflow-wrap:anywhere}.live fieldset{border:1px solid #b7d6ce;border-radius:10px;min-width:0}.live input:disabled{opacity:.65}.live input:read-only:not([type]){background:#edf3f0}
 .doors{cursor:crosshair;line-height:0;max-width:540px;margin:auto}.ratioExample{display:grid;place-items:center;max-width:420px;aspect-ratio:16/9;background:#153944;color:white;margin-top:10px;border-radius:10px}.shapes{max-width:530px;margin:12px auto}.preview article{padding:12px;margin:5px 0}.preview input{max-width:100%}
 [hidden]{display:none!important}.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;margin:32px 0}.choices button{text-align:left;padding:28px;border-radius:20px;border-top:5px solid #127867}.choices button+button{border-top-color:#485cb1}.choices strong{display:block;font-size:36px;line-height:1.4}.choices span{display:block;margin-top:25px;font-weight:600}.choices small{letter-spacing:1px}.choices button+button small{color:#485cb1}#home{padding-top:10vh}#back{float:right;font-size:14px}.cssSample{padding:15px;border-radius:10px;border:1px solid #dce4ee;background:#fafbfd}
+.htmlNav select{min-width:195px}
+.htmlNav button{padding:9px 10px}
+.htmlNav button[aria-pressed=true]{background:#e3f2ec;color:#105d57;border-color:#83baab}
+.quizTop{flex-wrap:wrap}.quizTop small{margin-right:auto}
+.quizTop .star{font:26px/1 system-ui;padding:5px;width:42px;background:white}
+.quizTop .star[aria-pressed=true]{color:#ffca22;background:#fff9e4;border-color:#edcc69;-webkit-text-stroke:1px #a36a00}
+.tiles.starList{grid-template-columns:1fr}
+.tiles.starList button{text-align:left;padding:10px 14px;overflow-wrap:anywhere}
+@media(max-width:760px){.htmlNav select{flex-basis:100%}.htmlNav button{flex:auto;font-size:14px;padding:8px 5px;margin:1px}}
+@media(max-width:480px){.quizTop small{flex-basis:100%}}
+.quizFoot .restart{background:transparent;border-color:transparent;color:#48655f;font-size:15px;padding:7px}
+.quizFoot .restart:hover{background:#eef5f2;border-color:#c4d3cf}
+@media(max-width:400px){.quizFoot:has(.restart){flex-wrap:wrap;gap:4px}.quizFoot .restart{font-size:13px;padding:4px}}
 </style><main><small>WEB DEVELOPMENT ESSENTIALS</small>
 <div id="home"><h1>前端複習室</h1>選擇科目，閱讀筆記或開始練習。
 <div class="choices"><button id="htmlChoice"><small>06 MODULES　·　298 題</small><strong>HTML</strong>文件結構、表單、語意與圖形<span>進入 HTML →</span></button><button id="cssChoice"><small id="cssCount"></small><strong>CSS</strong>樣式、排版、互動與響應式設計<span>進入 CSS →</span></button></div></div>
 <div id="room" hidden><button id="back">← 首頁</button><h1 id="subject"></h1><div id="htmlInfo"><div id="info">共 298 題　／　Module 1 · 38 題原題　／　Module 2–6 · 各 52 題自編</div>
 <details><summary>題目來源與作答說明</summary>Module 1 的 38 題取自 Edube，答案依課文判讀。Module 2–6 的隨堂題需 Premium，各單元的 52 題均為自編，含相關屬性延伸。題目依檔案順序排列，每輪只打亂選項。可用總題庫跳題。每題單選，未指定 CSS 時採一般瀏覽器預設樣式。錯題儲存在目前瀏覽器，重答正確就移除。筆記可按 Ctrl+P 列印。</details>
-</div><div id="cssInfo" hidden><b id="cssStats"></b><br><small>英文單選，中文解析。題序固定，每輪打亂選項。</small></div><nav><select id="mod" aria-label="單元"></select><button id="notes">重點筆記</button><button class="primary" id="all">開始練習</button><button id="wrong"></button></nav>
+</div><div id="cssInfo" hidden><b id="cssStats"></b><br><small>英文單選，中文解析。題序固定，每輪打亂選項。</small></div><nav id="menu"><select id="mod" aria-label="單元"></select><button id="notes">重點筆記</button><button class="primary" id="all">開始練習</button><button id="wrong"></button><button id="stars" hidden></button></nav>
 <div id="view" aria-live="polite"></div></div></main>
 <script>
 const D=DATAHERE,$=id=>document.getElementById(id),view=$('view'),mod=$('mod'),names=['全部單元','HTML 基礎','文字與表格','媒體與表單','樣式與屬性','語意與無障礙','進階功能']
@@ -40,7 +53,37 @@ const courses=new Map(D.filter(d=>d.css).map(d=>[d.k.split('.')[0],d.moduleTitle
 $('cssCount').textContent=String(courses.size).padStart(2,'0')+' MODULES　·　'+pool.filter(q=>q.d.css).length+' 題'
 function selected(d){return !!d.css===cssMode&&d.k.split('.')[0]===mod.value}
 function current(){return pool.filter(q=>selected(q.d)).sort((a,b)=>(a.order??0)-(b.order??0))}
-function sync(){$('wrong').textContent='錯題重練 · '+current().filter(q=>bad.has(q.id)).length;$('all').textContent='開始練習 · '+current().length;try{localStorage.setItem('edube38',JSON.stringify([...bad]))}catch{}}
+let mode='notes',saved,stars,courseQs
+const courseName=()=>cssMode?'CSS':'HTML'
+const storageKey=()=>cssMode?'edube.css.v1':'edube.html.v1'
+function loadCourse(){
+ saved={stars:[],rounds:{}}
+ try{
+   const data=JSON.parse(localStorage.getItem(storageKey()))
+   if(Array.isArray(data?.stars)&&data.rounds)saved=data
+ }catch{}
+ delete saved.rounds.stars
+ courseQs=pool.filter(q=>!!q.d.css===cssMode).sort((a,b)=>Number(a.d.k.split('.')[0])-Number(b.d.k.split('.')[0])||(a.order??0)-(b.order??0))
+ stars=new Set(courseQs.filter(q=>saved.stars.includes(q.id)).map(q=>q.id))
+}
+const sourceNo=q=>'M'+q.d.k[0]+' · 第 '+(courseQs.filter(x=>x.d.k[0]===q.d.k[0]).indexOf(q)+1)+' 題'
+function persist(){
+ saved.stars=[...stars]
+ try{localStorage.setItem(storageKey(),JSON.stringify(saved))}catch{}
+}
+function roundKey(){return mode+mod.value}
+function remember(){
+ if(mode==='notes'||mode==='stars')return
+ saved.rounds[roundKey()]={at:deck[i]?.id,items:Object.fromEntries(deck.map((q,n)=>[q.id,{pick:picks[n],order:orders[n],prompt:q.prompt}]))}
+ persist()
+}
+function sync(){
+ $('wrong').textContent='錯題'+' · '+current().filter(q=>bad.has(q.id)).length
+ $('all').textContent='練習'+' · '+current().length
+ $('stars').textContent='星號題目 · '+stars.size
+ for(const k of ['notes','all','wrong','stars'])$(k).setAttribute('aria-pressed',String(mode===k))
+ try{localStorage.setItem('edube38',JSON.stringify([...bad]))}catch{}
+}
 let full=true
 function practice(a,d){
 el(a,'h3','課內 Practice · 換算成十進位')
@@ -179,32 +222,61 @@ function guide(ds){
  const empty=el(intro,'p','查無結果，試試標籤名稱或清除搜尋。');empty.hidden=true
  search.oninput=()=>{let k=search.value.trim().toLowerCase().replace(/[<>]/g,'');for(let {a,z,g} of items)a.hidden=z.hidden=!JSON.stringify(g).toLowerCase().includes(k);empty.hidden=items.some(x=>!x.a.hidden)}
 }
-function notes(){view.replaceChildren();sync();let ds=D.filter(selected);if(ds[0]?.guide)return guide(ds)
+function notes(){mode="notes";view.replaceChildren();sync();let ds=D.filter(selected);if(ds[0]?.guide)return guide(ds)
 if(ds.some(d=>d.lines)){let box=el(view,'section','');el(box,'small','MODULE 01　/　九課導讀');el(box,'h2',full?'逐課詳讀':'考前速讀');el(box,'p','依 Edube 教材整理，另附中文示例與自測。1.4 有六題進位換算，1.7 有完整文件範例。');btn(box,full?'切換速讀':'展開詳讀',()=>{full=!full;notes()});let nav=el(box,'div','','jump');for(let d of ds.filter(d=>d.lines)){let z=el(nav,'a',d.k+' '+d.topic);z.href='#lesson'+d.k}}
 for(let d of ds){let a=el(view,'article','');a.id='lesson'+d.k;el(a,'small',d.k+'　/　'+names[+d.k[0]]+'　·　'+(d.original?d.count+' 題原題':'原站 '+d.count+' 題需 Premium · 自編 1 題'));el(a,'h2',d.topic||d.title);if(d.topic)el(a,'small',d.title);el(a,'p',d.note,'recap')
 if(full&&d.lines){for(let s of d.lines){let [title,body]=s.split('｜');if(s.startsWith('> '))el(a,'pre',s.slice(2));else if(s.startsWith('?')){let h=el(a,'details','');el(h,'summary','自測 · '+title.slice(1));el(h,'p',body)}else{el(a,'h3',title);el(a,'p',body)}}if(d.practice)practice(a,d)}
 link(a,d);if(d.topic)btn(a,'回目錄 ↑',()=>window.scrollTo(0,0))}}
 let picks,orders,done
-function start(list){
- deck=[...list];i=score=done=0
- picks=deck.map(()=>null)
- orders=deck.map(()=>shuffle([0,1,2,3]))
- show()
+function restartModule(){
+ if(mode!=='all')return
+ const m=mod.value
+ if(!window.confirm('重新練習 '+courseName()+' Module '+m+'？\n本單元的作答進度和錯題將清空，星號收藏與其他單元不受影響。'))return
+ const list=current()
+ for(const q of list)bad.delete(q.id)
+ delete saved.rounds['wrong'+m]
+ start(list,'all',true)
 }
+function start(list,kind=mode,fresh=false){
+ mode=kind
+ deck=[...list]
+ const old=fresh||mode==='stars'?null:saved.rounds[roundKey()]
+ const rows=deck.map(q=>{
+   const row=old?.items?.[q.id]
+   return row?.prompt===q.prompt&&row.order?.slice().sort().join()==='0,1,2,3'&&(row.pick===null||row.order.includes(row.pick))?row:null
+ })
+ picks=rows.map(r=>r?.pick??null)
+ orders=rows.map(r=>r?.order??shuffle([0,1,2,3]))
+ done=picks.filter(x=>x!==null).length
+ score=deck.filter((q,n)=>picks[n]===q.answer).length
+ i=Math.max(0,deck.findIndex(q=>q.id===old?.at))
+ sync();show()
+}
+function toggleStar(q){
+ if(stars.has(q.id))stars.delete(q.id)
+ else stars.add(q.id)
+ if(mode==='stars'){
+   deck.splice(i,1);orders.splice(i,1)
+   picks.splice(i,1)
+   i=Math.max(0,Math.min(i,deck.length-1))
+ }
+ persist();sync();show(mode==='stars')
+}
+function bankName(){return mode==='stars'?'星號一覽':mode==='wrong'?'錯題一覽':'總題庫'}
 function jumpTo(n){if(n>=0&&n<deck.length){i=n;show()}}
 function openBank(){
  const dlg=el(view,'dialog','','bank')
- dlg.setAttribute('aria-label','總題庫')
+ dlg.setAttribute('aria-label',bankName())
  const top=el(dlg,'div','','bankTop')
- el(top,'h2','Module '+mod.value+' · '+(deck.length===current().length?'總題庫':'錯題一覽'))
+ el(top,'h2',(mode==='stars'?courseName():'Module '+mod.value)+' · '+bankName())
  btn(top,'關閉 ×',()=>dlg.close())
- el(dlg,'p','已答 '+done+' / '+deck.length+'　✓ 答對　× 答錯　空白為未答')
- const grid=el(dlg,'div','','tiles')
+ if(mode!=='stars')el(dlg,'p','已答 '+done+' / '+deck.length+'　✓ 答對　× 答錯　空白為未答')
+ const grid=el(dlg,'div','',mode==='stars'?'tiles starList':'tiles')
  deck.forEach((q,n)=>{
-   const picked=picks[n],ok=picked===q.answer
-   const tile=btn(grid,(n+1)+(picked===null?'':ok?' ✓':' ×'),()=>{dlg.close();jumpTo(n)},picked===null?'':ok?'yes':'no')
+   const picked=mode==='stars'?null:picks[n],ok=picked===q.answer
+   const tile=btn(grid,(mode==="stars"?sourceNo(q)+"　"+q.prompt:(n+1))+(picked===null?'':ok?' ✓':' ×'),()=>{dlg.close();jumpTo(n)},picked===null?'':ok?'yes':'no')
    tile.title=q.prompt
-   tile.setAttribute('aria-label','第 '+(n+1)+' 題，'+(picked===null?'未答':ok?'答對':'答錯')+'，'+q.prompt)
+   tile.setAttribute('aria-label',mode==='stars'?tile.textContent:'第 '+(n+1)+' 題，'+(picked===null?'未答':ok?'答對':'答錯')+'，'+q.prompt)
    if(n===i)tile.setAttribute('aria-current','step')
  })
  el(dlg,'small','外框標示目前題目，點選題號即可跳轉。')
@@ -214,22 +286,30 @@ function openBank(){
  grid.children[i].focus()
 }
 function show(reset=true){
+ if(reset&&mode==='stars')picks.fill(null)
+ remember()
  view.replaceChildren()
  if(reset)window.scrollTo(0,0)
  const a=el(view,'section',''),q=deck[i]
- if(!q){el(a,'h2','目前沒有錯題');btn(a,'看筆記',notes);return}
+ if(!q){el(a,'h2',mode==='stars'?'尚無星號題目，練習時按 ☆ 即可收藏。':'目前沒有錯題');btn(a,'看筆記',notes);return}
  const top=el(a,'div','','quizTop')
- el(top,'small','Module '+mod.value+'　｜　'+(i+1)+' / '+deck.length+'　已答對 '+score)
- btn(top,deck.length===current().length?'▦ 總題庫':'▦ 錯題一覽',openBank)
- const bar=el(a,'progress','');bar.max=deck.length;bar.value=done;bar.setAttribute('aria-label','已作答題數')
+ el(top,'small',(mode==='stars'?sourceNo(q):'Module '+mod.value)+'　｜　'+(i+1)+' / '+deck.length+(mode==='stars'?'':'　已答對 '+score))
+ {
+   const on=stars.has(q.id),star=btn(top,on?'★':'☆',()=>toggleStar(q),'star')
+   star.title=on?'取消星號':'加入星號題目'
+   star.setAttribute('aria-label',star.title)
+   star.setAttribute('aria-pressed',String(on))
+ }
+ btn(top,'▦ '+bankName(),openBank)
+ if(mode!=='stars'){const bar=el(a,'progress','');bar.max=deck.length;bar.value=done;bar.setAttribute('aria-label','已作答題數')}
  el(a,'h2',q.prompt);if(q.code)el(a,'pre',q.code)
  const pick=picks[i],answered=pick!==null
  orders[i].forEach((idx,j)=>{
    const mark=answered?(idx===q.answer?'✓ ':idx===pick?'× ':''):''
    const option=btn(a,mark+'ABCD'[j]+'　'+q.options[idx],()=>{
      if(picks[i]!==null)return
-     picks[i]=idx;done++
-     if(idx===q.answer){score++;bad.delete(q.id)}else bad.add(q.id)
+     picks[i]=idx;if(mode!=='stars')done++
+     if(idx===q.answer){if(mode!=='stars')score++;bad.delete(q.id)}else bad.add(q.id)
      sync();show(false)
    },'opt')
    option.disabled=answered
@@ -242,26 +322,35 @@ function show(reset=true){
    if(q.id==='1.5-0')el(a,'p','此題採教材最接近的選項。現代 HTML 的 doctype 並不指定數字版本。')
    link(a,q.d)
  }
- if(done===deck.length){
+ if(mode!=='stars'&&done===deck.length){
    const summary=el(a,'div','','recap')
    el(summary,'b','本輪完成　答對 '+score+' / '+done+' 題　')
-   btn(summary,'再練一輪',()=>start(deck))
- }else if(i===deck.length-1){
+   if(mode!=='all')btn(summary,'再練一輪',()=>start(deck,mode,true))
+ }else if(mode!=='stars'&&i===deck.length-1){
    btn(a,'跳到首個未答題（剩 '+(deck.length-done)+' 題）',()=>jumpTo(picks.indexOf(null)))
  }
  const foot=el(a,'div','','quizFoot')
  btn(foot,'← 上一題',()=>jumpTo(i-1)).disabled=i===0
+ if(mode==='all')btn(foot,'↻ 重新練習',restartModule,'restart')
  btn(foot,'下一題 →',()=>jumpTo(i+1),'primary').disabled=i===deck.length-1
 }
 function enterCourse(css){
- cssMode=css;$('home').hidden=true;$('room').hidden=false;$('htmlInfo').hidden=css;$('cssInfo').hidden=!css
+ cssMode=css;loadCourse();$('home').hidden=true;$('room').hidden=false;$('htmlInfo').hidden=css;$('cssInfo').hidden=!css
  $('subject').textContent=(css?'CSS':'HTML')+' 複習室'
+ $('stars').hidden=false
+ $('menu').className='htmlNav'
+ $('all').className=''
  mod.replaceChildren()
  if(css)for(const [n,label] of courses)mod.add(new Option('Module '+n+' · '+label,n))
  else names.forEach((n,i)=>{if(i)mod.add(new Option('Module '+i+' · '+n,i))})
- mod.value='1';notes();window.scrollTo(0,0)
+ mod.value=saved.module||'1';notes();window.scrollTo(0,0)
 }
 $('cssChoice').onclick=()=>enterCourse(true);$('htmlChoice').onclick=()=>enterCourse(false)
 $('back').onclick=()=>{$('home').hidden=false;$('room').hidden=true;window.scrollTo(0,0)}
-mod.onchange=notes;$('notes').onclick=notes;$('all').onclick=()=>start(current());$('wrong').onclick=()=>start(current().filter(q=>bad.has(q.id)));
+mod.onchange=()=>{saved.module=mod.value;persist();notes()};$('notes').onclick=notes;$('all').onclick=()=>start(current(),'all')
+$('wrong').onclick=()=>start(current().filter(q=>bad.has(q.id)),'wrong',true)
+$('stars').onclick=()=>{
+ start(courseQs.filter(q=>stars.has(q.id)),'stars')
+ if(deck.length)openBank()
+}
 </script></html>
