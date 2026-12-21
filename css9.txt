@@ -1,0 +1,40 @@
+網頁無障礙與可讀性
+#introduction-to-web-accessibility-with-css|6140|無障礙與規範辨識|課程考點是辨認名稱與用途，實際適用範圍依地區和服務而異。
+accessibility|視覺、聽覺、動作和認知需求都會影響操作|CSS 可改善辨識與排版，仍需語意標記
+WCAG|網頁內容無障礙指引，重點是可感知、可操作、可理解、穩健|遇到技術指引題先找 WCAG
+ADA / Section 508|課程以美國身障權益與聯邦機構資訊技術作區分|看到聯邦機構資訊科技先聯想 508
+AODA / EAA|分別對應加拿大安大略省與歐洲無障礙法案|按地區辨識縮寫
+檢測流程|設計時納入需求，上線前檢測、修正並定期重查|自動掃描搭配鍵盤與螢幕閱讀器實測
+>button:focus-visible {outline:3px solid navy}|符合 focus-visible 時出現外框，鍵盤使用者可追蹤焦點。|WCAG 是內容無障礙技術指引，其他選項是地區性法規名稱。
+?What does this rule provide when matched?|A visible focus cue|An accessible name|A keyboard shortcut|A spoken warning
+?Which is a web content accessibility guideline framework?|WCAG|ADA|AODA|EAA
+?What should follow an automated accessibility scan?|Manual keyboard and screen reader checks|Disable zoom|Remove focus styles|Assume every task is usable|掃描工具不能完整判斷實際操作是否順暢。
+#clear-and-consistent-styling|5681|可預測的導覽|讓使用者找得到、認得出，也知道目前在哪裡。
+navigation|選單項目用清單和連結，保留清楚標籤與間距|list-style:none 只處理清單記號
+一致性|跨頁維持選單順序、位置和名稱|當前頁可用 aria-current 搭配醒目樣式
+可辨識連結|底線提供顏色以外的線索|hover 以外也要照顧鍵盤 focus
+簡化版面|內容依閱讀順序排列，避免過度分欄與視覺重排|手機可用 column 取代擁擠的 row
+>nav a{text-decoration:underline} nav a:focus-visible{outline:2px solid black}|一般連結有底線，焦點命中時再加外框，兩者共存。|固定選單位置和順序，使用者跨頁時可沿用熟悉的操作。
+?What does a focus-visible nav link show?|Underline and outline|Outline only|Underline only|Neither
+?Which makes navigation predictable across pages?|Stable menu order and labels|Random order|Hover-only labels|Different names on each page
+?Which helps users who cannot distinguish link colors?|Persistent underlines|A slight hue shift|Color alone|Removing decoration|持續顯示底線可從形狀辨認連結。
+#adjusting-contrast-and-font-size|3144|對比、字體與縮放|先查根字級，再換算 rem。
+contrast|比較文字和實際背景，深字淺底或反向可形成清楚對比|背景圖需檢查最難讀的區域
+font-family|選輪廓易辨的字體並提供通用備援|特殊字型未載入時仍要能讀
+根字級|html 設 100% 可沿用使用者預設|預設值不一定是 16px
+rem / em|一般元素的 rem 依根字級，font-size 的 em 依父字級|嵌套時 em 可能逐層放大
+響應字級|min-width 斷點可調根字級或標題比例|測試放大後是否截字或遮擋
+>html{font-size:20px} article{font-size:30px} article p{font-size:1.2rem}|段落是 20×1.2 等於 24px，父層 30px 不參與。|背景各處明暗不同，單測一個純色值可能漏掉低對比區域。
+?What is the paragraph font size?|24px|36px|20px|30px
+?Where should contrast over a photo be checked most carefully?|Where the text blends into the image|Only at the border|Only outside the text|Only in the stylesheet filename
+?Which root setting follows the browser default size proportionally?|font-size:100%|font-size:16px|font-size:12pt|font-size:0|根元素百分比相對初始字級，固定長度無法保留同樣比例。
+#screen-reader-accessibility|2765|隱藏文字與按鈕名稱|圖示看得到，不代表輔助技術知道用途。
+.screen-reader-text|把說明文字留在可存取樹，視覺上隱藏|一般 display:none 會一併隱藏獨立文字
+position:absolute|移出正常流，設寬高 1px、margin:-1px|單設負外距無法保證隱藏
+裁切|padding 和 border 歸零，overflow:hidden 搭配 clip:rect(0,0,0,0)|舊 clip 用於絕對定位，現代也可用 clip-path:inset(50%)
+aria-labelledby|值為提供名稱的元素 id，直接填名稱則用 aria-label|不加 #，確認 id 存在且唯一
+圖示按鈕|名稱描述動作，如開啟選單，純裝飾圖片用空 alt|可聚焦的跳轉連結應在取得焦點時顯示
+><button aria-labelledby="hint"><span class="screen-reader-text" id="hint">Open menu</span><img alt="" src="menu.svg"></button>|按鈕藉由 hint 取得 Open menu 作為名稱，空 alt 不重複朗讀。|aria-labelledby 需要 id 參照，不能照 CSS 選擇器加井字號。
+?What is the accessible name of the button?|Open menu|hint|menu.svg|No name
+?Which references a label with id="help"?|aria-labelledby="help"|aria-labelledby="#help"|aria-label="#help"|aria-labelledby=".help"
+?Which approach keeps a stand-alone explanation available to screen readers while hiding it visually?|Clipped 1px absolutely positioned text|display:none|visibility:hidden|The hidden attribute|裁切只隱藏視覺呈現，另三項通常也會將獨立內容移出可存取樹。

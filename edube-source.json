@@ -1,0 +1,317 @@
+{
+  "edubeLessons": [
+    {
+      "k": "1.1",
+      "u": "https://edube.org/learn/web-dev-ess-html/introduction-to-html-2",
+      "title": "Introduction to HTML",
+      "q": [
+        "What does HTML stand for?|High-Tech Markup Language|HyperText Markup Language|Hyperlinking Text Markup Language|Hypnotic Text Manipulation Language",
+        "What is the purpose of HTML?|To structure and format content on a web page|To define the visual design and layout of a web page|To add interactivity and animations to a web page|To provide server-side functionality for web applications",
+        "Which three technologies form the backbone of the web?|HTML, PHP, and Python|HTML, CSS, and JavaScript|HTML, CSS, and SQL|HTML, Java, and Ruby",
+        "What is a markup language?|A language for processing and analyzing text-based data.|A language that highlights text styles and colors in documents.|A language that defines the structure and presentation of text-based documents.|A language for categorizing textual content within documents."
+      ],
+      "count": 4
+    },
+    {
+      "k": "1.2",
+      "u": "https://edube.org/learn/web-dev-ess-html/the-birth-evolution-and-future-of-html",
+      "title": "The Birth, Evolution, and Future of HTML",
+      "q": [
+        "What is the difference between W3C and WHATWG in their approach to HTML development?|W3C works on HTML1-4, while WHATWG works on HTML5 and beyond.|W3C follows a formal consensus-based process, while WHATWG takes a more pragmatic and agile approach.|W3C is an international community, while WHATWG is a regional organization.|W3C focuses on multimedia support, while WHATWG focuses on accessibility.",
+        "Why is it important to adhere to HTML standards?|To prevent websites from being hacked by hackers.|To ensure a consistent and enjoyable browsing experience across devices.|To attract more customers and generate higher revenue.|To make web pages more visually appealing.",
+        "What is one of the current trends in HTML?|Static web pages|Flash-based animations|Desktop-only design|Mobile-first design and responsiveness",
+        "Which HTML version introduced native multimedia support, semantic elements, and improved form controls?|HTML1|HTML3|HTML5|HTML4",
+        "How is HTML being enhanced to accommodate emerging technologies?|By limiting the accessibility of web content across different devices.|By integrating HTML with virtual reality and IoT devices.|By emphasizing outdated HTML techniques.|By removing support for virtual reality and the Internet of Things."
+      ],
+      "count": 5
+    },
+    {
+      "k": "1.3",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-development-environment-1",
+      "title": "HTML Development Environment",
+      "q": [
+        "What are the minimum tools you need to start writing and testing your HTML code?|Text editor, web browser, and Internet connection.|Text editor and web browser.|Integrated development environment (IDE) and debugger.|Code compiler and FTP client.",
+        "What is the purpose of a text editor in HTML development?|To analyze web page performance.|To write and edit HTML code.|To view and test HTML code.|To interpret HTML code and display web pages.",
+        "Which feature of a dedicated text editor specifically designed for coding can enhance your learning process?|Collaboration and team project management.|Spell check and grammar correction.|Syntax highlighting and code completion.|Autosave and file recovery."
+      ],
+      "count": 3
+    },
+    {
+      "k": "1.4",
+      "u": "https://edube.org/learn/web-dev-ess-html/character-encoding-1",
+      "title": "Character Encoding",
+      "q": [
+        "What is character encoding and why is it necessary for web pages?|Character encoding is the method used to represent characters as numbers that computers can understand. It is necessary to convert text into a format that computers can process using binary digits.|Character encoding is a way to organize data in web pages. It is necessary for efficient data storage.|Character encoding is a way to format text for printing. It is necessary for creating aesthetically pleasing web pages.|Character encoding is a method to encrypt web page content. It is necessary for securing web pages from unauthorized access.",
+        "Why is UTF-8 recommended for modern web applications?|Because it enhances web security by encrypting all user data, safeguarding sensitive information.|Because it optimizes web performance, ensuring rapid loading and smooth user interactions.|Because it simplifies web design by offering a single font style that suits all content, resulting in a consistent visual experience.|Because it can handle a wide range of characters and is widely supported by browsers and web tools.",
+        "Which character encoding standard is considered the most basic and limited, suitable for representing characters commonly used in the English language?|UTF-16|ASCII|Unicode|UTF-8",
+        "In the binary system, what is the maximum number of values that can be represented by a single bit?|One|Four|Eight|Two",
+        "Why is the hexadecimal system often used for representing binary values in a more convenient and compact way?|Because it uses 16 digits and letters, allowing compact representation of large binary values.|Because the hexadecimal system is compatible with ASCII encoding.|Because hexadecimal values are easier to calculate than binary values.|Because it has fewer digits, making it easier to read."
+      ],
+      "count": 5
+    },
+    {
+      "k": "1.5",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-syntax-elements-tags-and-comments-1",
+      "title": "HTML Syntax: Elements, Tags, and Comments",
+      "q": [
+        "What is the purpose of the DOCTYPE declaration in HTML?|To validate the HTML syntax.|To specify the type and version of CSS being used in the document.|To inform the web browser about the version of HTML being used in the document.|To provide styling instructions for the webpage.",
+        "What is the difference between HTML elements and HTML tags?|Tags are used for structure, while elements define content and structure.|Elements represent content, while tags are used for comments.|Elements contain tags, which specify content.|Tags define content, while elements mark the start and end of content.",
+        "Which type of HTML element starts on a new line and takes up the full width of the page?|Inline elements|Comment elements|Self-closing elements|Block-level elements",
+        "Which of the following is an example of a block-level element in HTML?|<span> (styling content)|<h1> (heading)|<a> (link)|<img> (image)",
+        "What is the primary purpose of adding comments in an HTML document?|To highlight important content.|To explain code, provide remarks, or temporarily disable code during development.|To display important information on the web page.|To create hidden content on the webpage."
+      ],
+      "count": 5
+    },
+    {
+      "k": "1.6",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-syntax-attributes-and-values-1",
+      "title": "HTML Syntax: Attributes and Values",
+      "q": [
+        "What purpose do attributes serve in HTML elements?|They determine the content of the HTML element.|They control the animation effects applied to the HTML element.|They provide additional information about the HTML element, such as its style, source, or behavior.|They determine the position of the HTML element on the webpage.",
+        "What is the characteristic feature of global attributes in HTML?|They define the structure and hierarchy of HTML elements within a webpage.|They standardize the layout of HTML elements across different browsers.|They provide common attributes applicable to any HTML element, enhancing their functionality and behavior.|They enable specific functionality unique to certain HTML elements.",
+        "What does a key-value pair represent in HTML attributes?|It defines the structural relationship between HTML elements.|It indicates the position of the element within the HTML document.|It suggests the alignment of the HTML element on the page, with the key representing the alignment and the value specifying the dimensions.|It provides additional information about the HTML element, with the key representing the attribute name and the value representing the attribute's setting."
+      ],
+      "count": 3
+    },
+    {
+      "k": "1.7",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-syntax-html-head-and-body-tags-1",
+      "title": "HTML Syntax: HTML, Head, and Body Tags",
+      "q": [
+        "What is the main role of the <head> section in an HTML document?|To provide information about the author of the document.|To define the overall layout of the web page.|To display visible content on the web page.|To contain metadata and instructions for the browser regarding how to display the web page.",
+        "Which HTML tag defines the entire web page and serves as the starting point for every HTML document?|<html>|<body>|<head>|<section>",
+        "What is the main purpose of the <body> section in an HTML document?|To store metadata for search engines.|To specify the external JavaScript files used in the web page.|To define the document's character encoding.|To contain the visible content of the web page that users see and interact with."
+      ],
+      "count": 3
+    },
+    {
+      "k": "1.8",
+      "u": "https://edube.org/learn/web-dev-ess-html/the-relationship-between-html-css-and-js-1",
+      "title": "The Relationship Between HTML, CSS, and JS",
+      "q": [
+        "What are the three primary technologies used in web development to create dynamic and engaging web pages?|HTML, CSS, and JavaScript|HTML, JavaScript, and PHP|HTML, JavaScript, and PHP|HTML, CSS, and PHP",
+        "Which of the following three-word descriptions correctly matches HTML?|Structure, content, markup|Interactivity, functionality, behavior|Presentation, style, formatting|Layout, colors, fonts",
+        "How is the DOM created when a web page is loaded in a browser?|It is not created; it is manually coded in HTML.|It is generated as a text file.|It is generated by the server.|It is created as a memory representation of the web page's content and structure.",
+        "What types of nodes are present in the DOM?|HTML nodes, CSS nodes, and JavaScript nodes|Image nodes, video nodes, and audio nodes|Element nodes, attribute nodes, and text nodes|Head nodes, body nodes, and footer nodes",
+        "What is the primary purpose of the DOM in web development?|To define the web page's layout|To style HTML elements|To create animations and transitions|To access and modify the content and structure of HTML documents using JavaScript"
+      ],
+      "count": 5
+    },
+    {
+      "k": "1.9",
+      "u": "https://edube.org/learn/web-dev-ess-html/module-1-completion-2",
+      "title": "HTML in the Age of AI",
+      "q": [
+        "Why is learning HTML still valuable even when AI tools can generate websites?|Because browsers no longer use AI-generated code|Because HTML automatically replaces CSS and JavaScript|Because AI tools cannot create any web pages|Because HTML knowledge helps you understand, review, and improve what AI creates",
+        "According to the lesson, what does understanding HTML help you know about AI-generated pages?|How to install a web browser|What was created, how it works, and whether it is good quality|How to remove the internet from a device|How to convert HTML into video files",
+        "Without basic HTML knowledge, which task may become difficult?|Typing letters on a keyboard|Recognizing mistakes in generated code|Opening a text document|Turning on a computer monitor",
+        "How does strong foundational HTML knowledge help future learning?|It guarantees instant expert-level programming skills|It makes learning CSS, JavaScript, and future technologies easier|It changes HTML into a design program|It removes the need to learn any other web technology",
+        "What is the recommended focus at this stage of the course?|Skipping HTML and relying only on AI tools|Learning the building blocks of HTML first|Avoiding all future web technologies|Memorizing advanced server commands"
+      ],
+      "count": 5
+    },
+    {
+      "k": "2.1",
+      "u": "https://edube.org/learn/web-dev-ess-html/headings",
+      "title": "Headings",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "2.2",
+      "u": "https://edube.org/learn/web-dev-ess-html/paragraphs-and-text-formatting-part-1-1",
+      "title": "Paragraphs and Text Formatting � Part 1",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "2.3",
+      "u": "https://edube.org/learn/web-dev-ess-html/paragraphs-and-text-formatting-part-2-1",
+      "title": "Paragraphs and Text Formatting � Part 2",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "2.4",
+      "u": "https://edube.org/learn/web-dev-ess-html/paragraphs-and-text-formatting-part-3-1",
+      "title": "Paragraphs and Text Formatting � Part 3",
+      "q": [],
+      "count": 3
+    },
+    {
+      "k": "2.5",
+      "u": "https://edube.org/learn/web-dev-ess-html/paragraphs-and-text-formatting-part-4-1",
+      "title": "Paragraphs and Text Formatting � Part 4",
+      "q": [],
+      "count": 4
+    },
+    {
+      "k": "2.6",
+      "u": "https://edube.org/learn/web-dev-ess-html/lists-1",
+      "title": "Lists",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "2.7",
+      "u": "https://edube.org/learn/web-dev-ess-html/tables-1",
+      "title": "Tables",
+      "q": [],
+      "count": 6
+    },
+    {
+      "k": "3.1",
+      "u": "https://edube.org/learn/web-dev-ess-html/images",
+      "title": "Images",
+      "q": [],
+      "count": 8
+    },
+    {
+      "k": "3.2",
+      "u": "https://edube.org/learn/web-dev-ess-html/hyperlinks",
+      "title": "Hyperlinks",
+      "q": [],
+      "count": 7
+    },
+    {
+      "k": "3.3",
+      "u": "https://edube.org/learn/web-dev-ess-html/media",
+      "title": "Media",
+      "q": [],
+      "count": 6
+    },
+    {
+      "k": "3.4",
+      "u": "https://edube.org/learn/web-dev-ess-html/essentials-of-html-forms-1",
+      "title": "Essentials of HTML Forms",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "3.5",
+      "u": "https://edube.org/learn/web-dev-ess-html/forms-beyond-the-basics-1",
+      "title": "Forms � Beyond the Basics",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "3.6",
+      "u": "https://edube.org/learn/web-dev-ess-html/building-html-forms-1",
+      "title": "Building HTML Forms",
+      "q": [],
+      "count": 6
+    },
+    {
+      "k": "4.1",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-styling-and-layout-part-1",
+      "title": "HTML Styling and Layout � Part 1",
+      "q": [],
+      "count": 6
+    },
+    {
+      "k": "4.2",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-styling-and-layout-part-2",
+      "title": "HTML Styling and Layout � Part 2",
+      "q": [],
+      "count": 8
+    },
+    {
+      "k": "4.3",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-styling-and-layout-part-3",
+      "title": "HTML Styling and Layout � Part 3",
+      "q": [],
+      "count": 4
+    },
+    {
+      "k": "4.4",
+      "u": "https://edube.org/learn/web-dev-ess-html/global-attributes",
+      "title": "Global Attributes",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "4.5",
+      "u": "https://edube.org/learn/web-dev-ess-html/event-and-data-attributes",
+      "title": "Event and Data Attributes",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "5.1",
+      "u": "https://edube.org/learn/web-dev-ess-html/semantic-markup-part-1",
+      "title": "Semantic Markup � Part 1",
+      "q": [],
+      "count": 10
+    },
+    {
+      "k": "5.2",
+      "u": "https://edube.org/learn/web-dev-ess-html/semantic-markup-part-2",
+      "title": "Semantic Markup � Part 2",
+      "q": [],
+      "count": 6
+    },
+    {
+      "k": "5.3",
+      "u": "https://edube.org/learn/web-dev-ess-html/accessibility-part-1-1",
+      "title": "Accessibility � Part 1",
+      "q": [],
+      "count": 6
+    },
+    {
+      "k": "5.4",
+      "u": "https://edube.org/learn/web-dev-ess-html/accessibility-part-2-1",
+      "title": "Accessibility � Part 2",
+      "q": [],
+      "count": 7
+    },
+    {
+      "k": "5.5",
+      "u": "https://edube.org/learn/web-dev-ess-html/best-practices",
+      "title": "Best Practices",
+      "q": [],
+      "count": 10
+    },
+    {
+      "k": "6.1",
+      "u": "https://edube.org/learn/web-dev-ess-html/favicons-1",
+      "title": "Favicons",
+      "q": [],
+      "count": 4
+    },
+    {
+      "k": "6.2",
+      "u": "https://edube.org/learn/web-dev-ess-html/iframes-1",
+      "title": "iFrames",
+      "q": [],
+      "count": 3
+    },
+    {
+      "k": "6.3",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-entities-and-emojis-1",
+      "title": "HTML Entities and Emojis",
+      "q": [],
+      "count": 5
+    },
+    {
+      "k": "6.4",
+      "u": "https://edube.org/learn/web-dev-ess-html/image-maps-1",
+      "title": "Image Maps",
+      "q": [],
+      "count": 3
+    },
+    {
+      "k": "6.5",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-apis",
+      "title": "HTML APIs",
+      "q": [],
+      "count": 6
+    },
+    {
+      "k": "6.6",
+      "u": "https://edube.org/learn/web-dev-ess-html/html-graphics",
+      "title": "HTML Graphics",
+      "q": [],
+      "count": 3
+    }
+  ]
+}

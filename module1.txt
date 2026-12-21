@@ -1,0 +1,79 @@
+HTML 如何描述網頁
+超文字 HyperText｜閱讀一般文章時，你多半從頭讀到尾。超文字讓你沿著連結跳到另一頁、檔案或同頁的小節。連結顯示的文字和真正的目的地可以不同。
+標記 Markup｜只寫「本週公告」時，瀏覽器無法從這幾個字知道它是標題。用 h1 包住文字，就明確指定它在文件中的角色。段落用 p、圖片用 img、超連結用 a。
+語言 Language｜標籤名稱、屬性位置和巢狀順序都有共同的語法規則。瀏覽器依這些規則解析文件。HTML 是標記語言，主要任務是描述內容與結構。
+同一個功能，三種工作｜想像課程網站的「下一題」。HTML 建立按鈕並提供文字，CSS（Cascading Style Sheets，階層式樣式表）設定顏色和間距，JavaScript 監聽點擊、計算分數並換題。
+> <h1>本週公告</h1>\n<p>請先看<a href="week1.html">第一週講義</a>。</p>
+讀碼｜頁面上能點的是「第一週講義」。若只修改 href，連結文字不變，點擊後的目的地會改變。
+?把按鈕改成圓角、把文字改成「送出」、點擊後加一分，各對應什麼？｜依序是 CSS、HTML、JavaScript。題幹若強調 structure、presentation、behavior，也分別對應 HTML、CSS、JavaScript。
+#HTML 的演進與標準
+起點｜1989 年 Tim Berners-Lee 在 CERN 提出 Web 構想，目標是讓不同電腦上的研究人員能分享資料。早期網頁以文字和超連結連接文件。
+教材年表｜1993 年的早期 HTML 以標題、段落和清單為主。1995 年 HTML 2.0 將當時常用的功能標準化。課程在這段也提到插圖與表格，複習時可把它們視為早期網頁逐漸豐富的例子。
+1997–1999｜HTML 3.2 和 HTML 4.0 都在 1997 年出現，HTML 4.01 在 1999 年發布。這一階段要理解表格、樣式表、腳本及框架如何讓版面和互動更複雜。
+2014 與後續｜HTML5 的辨識線索是原生 audio、video，語意元素 nav、article、section，以及 email、date 等表單輸入型別。原生影音代表瀏覽器可直接播放支援的格式。後續有 HTML 5.1 等版本，現在的 HTML Living Standard 持續更新。
+誰訂規則？｜W3C（World Wide Web Consortium）在課文中代表正式、重視共識的流程。WHATWG（Web Hypertext Application Technology Working Group）重視實作經驗與持續修訂。兩者不能簡化為「一個只管舊版，一個只管新版」。
+標準與趨勢｜標準化讓不同瀏覽器較能一致解讀內容，也幫助搜尋引擎理解結構。Mobile-first 先設計小螢幕，再擴充到大螢幕。Responsive design 讓同一頁適應可用空間。課文另以虛擬實境 VR 和物聯網 IoT 說明 Web 的應用範圍。
+?看到 native multimedia、semantic elements 和 improved form controls，應聯想到哪一版？｜HTML5。早期網頁也可以播放影音，關鍵在 native，代表 HTML 本身提供專用元素。
+#從空白檔案到第一個網頁
+工具分工｜文字編輯器（text editor）負責寫入純文字。瀏覽器（web browser）讀取 HTML、解析元素、計算排版並顯示結果。一般本機頁面不需要編譯器、FTP、伺服器或網路。外部圖片等線上資源另當別論。
+選擇編輯器｜記事本就能開始。專用編輯器的 syntax highlighting 以顏色區分標籤、字串與屬性，方便找漏掉的引號。Code completion 能建議名稱或補上結尾標籤，仍要自己確認內容是否正確。
+動手做｜① 建立資料夾與 index.html，確認副檔名沒有變成 .html.txt。② 用 UTF-8 儲存下例。③ 用 Chrome 開啟檔案。④ 修改 h1，儲存後重新整理。index.html 是常見的首頁檔名，練習時也可以用 sample.html。
+> <!doctype html>\n<html lang="zh-Hant">\n<head>\n  <meta charset="UTF-8">\n  <title>第一個分頁</title>\n</head>\n<body>\n  <h1>第一堂課</h1>\n  <p>這是我的第一個網頁。</p>\n</body>\n</html>
+觀察結果｜分頁標籤顯示「第一個分頁」，正文出現「第一堂課」和下一行段落。若改了程式卻沒變化，依序檢查是否已儲存、開啟的是不是同一份檔案、瀏覽器是否已重新載入。
+Edube Sandbox｜在教材的 Editor 中可直接編輯及預覽。試著只改 title，再只改 h1，比較兩次畫面改變的位置。這和本機儲存、重新整理的實驗可以互相對照。
+?離線寫第一頁至少要準備哪兩種工具？｜純文字編輯器與網頁瀏覽器。IDE 是整合多種功能的開發環境，寫簡單 HTML 不必先安裝它。
+#字元編碼與進位換算
+二進位 Binary｜一個位元 bit 只能是 0 或 1。n 個位元有 2ⁿ 種組合。8 bits 組成 1 byte，共 256 種組合，當作無號整數時範圍為 0 到 255。注意「幾種」與「最大值」相差 1。
+位值怎麼讀｜十進位由右往左是 1、10、100。二進位則是 1、2、4、8、16、32、64、128。最右邊的次方從 0 開始。把每位數乘上位值後相加，遇到 0 可略過。
+> 1011₂ = 1×8 + 0×4 + 1×2 + 1×1 = 11₁₀\n反推 11 = 8 + 2 + 1，所以 8、4、2、1 對應 1、0、1、1。
+十六進位 Hexadecimal｜0–9 之後用 A、B、C、D、E、F 表示 10–15。位值由右向左是 1、16、256、4096。因為 2⁴ = 16，四個二進位位元正好對應一個十六進位數字。
+> 2F₁₆ = 2×16 + 15 = 47₁₀\n0010 1111₂ → 0010 是 2，1111 是 F → 2F₁₆
+從字元到位元組｜字元 A 對應 Unicode 碼位（code point）U+0041，也就是十進位 65。UTF-8 把它存成一個位元組 01000001。中文「中」對應 U+4E2D，UTF-8 使用三個位元組 E4 B8 AD。碼位是字元編號，編碼規則決定如何把編號存成位元組。
+ASCII、Unicode、UTF-8｜標準 ASCII 用 7 bits 表示 128 個值，包含英文、數字、標點及控制字元。Unicode 為不同文字與符號分配碼位。UTF-8 每個 Unicode 純量值用 1 至 4 bytes，且 ASCII 範圍的編碼相同。例如 A中 共兩個字元，存成 UTF-8 需要 4 bytes。
+亂碼怎麼來｜瀏覽器若用錯編碼解讀位元組，就可能顯示亂碼。編輯器要實際存成 UTF-8，並在 head 前段加入 <meta charset="UTF-8">。只更改宣告不會轉換原檔的位元組。
+?為什麼 FF 只要兩位就能表示 8 個二進位的 1？｜F 代表 15，也就是 1111₂。兩個 F 拼起來是 1111 1111₂，數值為 255。
+#標籤、元素與註解
+語法 Syntax｜文件第一行常寫 <!doctype html>，讓瀏覽器使用標準模式。舊文件缺少適當宣告時，瀏覽器可能使用 quirks mode，造成尺寸或排版行為不同。這行是宣告，不需要結尾標籤。
+拆開一個元素｜在下例中，<p class="tip"> 是開始標籤（opening tag），</p> 是結束標籤（closing tag）。中間有文字與另一個元素。從開始到結束整體才叫段落元素（element）。
+> <p class="tip">請先<strong>儲存</strong>檔案。</p>
+巢狀 Nesting｜先開的外層最後關。上例 strong 是 p 的子元素。若寫成 <p><strong>儲存</p></strong>，標籤互相交錯，瀏覽器可能自動修復，產生與預期不同的 DOM。
+空元素 Void elements｜img、br、hr、input 不包子內容，也沒有結束標籤。教材稱作 self-closing tags。HTML 中 <br> 與 <br /> 都能換行，但一般的 <div /> 不會因此自動關閉。
+區塊與行內｜預設 h1–h6、p、div、ul、ol 會另起一行，寬度通常填滿容器可用空間。a、span、strong、img 通常隨周圍文字排列。這是預設排版，CSS 的 display 可以改變它，元素語意仍然保留。
+註解 Comments｜可記錄修改原因或暫時停用一段內容。註解不會當作正文呈現，但使用者仍可查看原始碼。不要放密碼。多行註解用同一對界符包住，避免巢狀註解。
+> <!-- 暫時隱藏活動連結 -->\n<p>報名已截止。<br>下週再開放。</p>
+?上例的 p 和 br 合計有幾個元素、幾個標籤？｜2 個元素、3 個標籤。p 有開始與結束標籤，br 只有一個。註解不算元素。
+#屬性與值如何改變元素
+讀懂 key-value pair｜屬性寫在開始標籤內。名稱 key 指出要設定的項目，值 value 指定實際設定。多個屬性之間用空格，值建議加引號，尤其是含空白的文字。
+> <a id="intro" class="link featured" href="lesson.html" title="第一課">開始閱讀</a>
+逐項拆解｜標籤名是 a。id 的值是 intro。class 的值包含 link 與 featured 兩個類別。href 決定目的地，title 補充提示。畫面上的「開始閱讀」是元素內容。即使修改目的地，它也不會跟著改名。
+全域屬性 Global attributes｜id 在同一文件應保持唯一，常用來定位單一元素。class 可以讓多個元素共用分類。style 放行內 CSS，title 放額外說明。title 屬性與 head 裡的 title 元素用途不同。
+特定屬性 Element-specific｜a 用 href 指向連結目標，img 用 src 指定要載入的圖片，alt 描述圖片的替代文字。input 的 type 決定輸入控制項的類型。特定屬性可能由幾種元素共用。
+> <img src="cat.jpg" alt="睡在鍵盤上的貓">\n<input type="email" required>
+延伸辨錯｜required 是布林屬性，只要出現就表示必填。寫 required="false" 仍會啟用必填。若要取消，移除整個屬性。
+?希望三個按鈕共用外觀，又能單獨找到其中一個，如何設定？｜三個按鈕共用相同 class，再為要定位的按鈕設定唯一 id。不要讓三個按鈕共用同一個 id。
+#文件骨架與瀏覽器分頁
+根元素 Root element｜doctype 先宣告文件類型，接著 html 包住 head 和 body。lang="zh-Hant" 指定主要語言，有助讀屏軟體選擇讀音。lang 描述語言，charset 決定如何解讀位元組。
+> <!doctype html>\n<html lang="zh-Hant">\n  <head>\n    <meta charset="UTF-8">\n    <meta name="description" content="整理 HTML 第一單元">\n    <meta name="viewport" content="width=device-width, initial-scale=1">\n    <title>複習室｜首頁</title>\n    <link rel="stylesheet" href="main.css">\n    <script src="app.js" defer></script>\n  </head>\n  <body>\n    <header><h1>今日進度</h1></header>\n    <p>完成第一單元。</p>\n  </body>\n</html>
+head 放什麼｜title 顯示在分頁標籤，書籤也常採用它。meta description 提供頁面摘要，搜尋引擎可能採用。viewport 設定行動裝置的版面寬度與初始縮放。charset 宣告字元編碼。
+怎麼載入外部檔案｜link 的 rel="stylesheet" 說明資源與文件的關係，href 指向 CSS。script 用 src 載入 JavaScript。上例的 defer 讓外部一般腳本等到 HTML 解析完成後再執行。
+body 放什麼｜讀者能看見或操作的文字、圖片、影片、表單、清單、表格和連結都放在這裡。header 可作為頁首或文章開頭，h1 是主要標題。這兩個元素都能出現在 body。
+?頁面正文正確，但分頁名稱一直是「未命名」，該檢查哪裡？｜先看 head 裡的 title。若正文缺少大標題，再檢查 body 裡的 h1。兩者可以寫不同的文字。
+#從 HTML 原始碼讀懂 DOM 樹
+載入流程｜瀏覽器解析 HTML，建立 Document Object Model（文件物件模型，DOM）。它把內容組成記憶體中的節點樹。CSS 規則決定呈現方式，JavaScript 可以查找、新增、修改或移除節點。
+> <html><head><title>課表</title></head>\n<body><h1>週一</h1><p id="room">教室 A</p></body></html>
+樹狀圖｜為了看清關係，下圖略去排版空白。Document 是文件節點，html 是根元素。元素內的字串也可以是獨立的文字節點。
+> Document\n└─ html\n   ├─ head\n   │  └─ title → "課表"\n   └─ body\n      ├─ h1 → "週一"\n      └─ p [id="room"] → "教室 A"
+親屬關係｜body 是 p 的父節點（parent），h1 和 p 是同層兄弟節點（siblings）。p 是 html 的後代（descendant），但不是它的直接子節點。title 在 head 之下，和 h1 的父節點不同。
+題目常見節點｜Element node 指 p 本身。Text node 是「教室 A」。Attribute node 是附著於 p 的 id 屬性，不列為 p 的子節點。若原始碼包含縮排和換行，也可能產生額外的空白文字節點。
+> const room = document.getElementById("room")\nroom.textContent = "教室 B"
+執行後｜瀏覽器透過 id 找到段落，把內文換成「教室 B」。分頁名稱和 h1 保持原樣。這次修改發生在當前 DOM，重新載入原檔後會回到「教室 A」，除非程式再次執行或另有儲存機制。
+?上圖中 body 有幾個直接子元素？p 下面的文字也算一個嗎？｜有 h1 與 p 兩個直接子元素。文字屬於 p 的子節點，既非元素，也不是 body 的直接子節點。
+#如何檢查 AI 產生的 HTML
+先能回答三個問題｜AI 產生了哪些元素？各元素如何合作？結果是否符合需求？網頁能顯示只代表瀏覽器產生了畫面，仍可能有語意錯誤、連結失效或不便操作的地方。
+讀碼練習｜假設需求是「顯示課程標題、開啟講義、顯示課堂照片」。下面三行看起來有文字和圖片，但每一行都有值得檢查的地方。
+> <div style="font-size:32px">第一課</div>\n<a src="week1.html">講義</a>\n<img src="class.jpg">
+逐行修正｜第一行只改變字體大小，主標題應使用 h1。第二行用錯屬性，a 需要 href 才能指定連結目的地。第三行應依圖片在上下文中的功能提供 alt。若純為裝飾，可以使用空字串。
+> <h1>第一課</h1>\n<a href="week1.html">第一週講義</a>\n<img src="class.jpg" alt="同學分組討論網頁架構">
+驗證方法｜把修正版放進 1.7 的 body。確認標題層級，按 Tab 檢查能否聚焦連結，按 Enter 確認檔案位置。圖片說明須符合實際照片，不能只照抄 AI 的猜測。
+學習順序｜先理解標記、屬性與結構，再請 AI 比較兩種寫法、解釋錯誤或協助測試。這些能力也會用在學習 CSS 選擇器、JavaScript 操作 DOM、改善無障礙，以及向設計師或開發者說明問題時。
+?AI 修改後的頁面外觀看來一樣，怎麼知道它是否改善了結構？｜查看原始標籤與 DOM，檢查標題層級、連結屬性和替代文字，再實際操作。只比較兩張截圖無法驗證這些行為。
