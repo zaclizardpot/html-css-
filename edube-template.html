@@ -32,6 +32,35 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#153944;color:#edfffb
 .quizFoot .restart{background:transparent;border-color:transparent;color:#48655f;font-size:15px;padding:7px}
 .quizFoot .restart:hover{background:#eef5f2;border-color:#c4d3cf}
 @media(max-width:400px){.quizFoot:has(.restart){flex-wrap:wrap;gap:4px}.quizFoot .restart{font-size:13px;padding:4px}}
+#memoOpen,#memo{
+ position:fixed;right:16px;bottom:16px;z-index:1000;
+ box-shadow:0 6px 28px #153c3530;margin:0
+}
+#memoOpen{
+ width:48px;height:48px;border-radius:50%;background:#19554e;
+ color:white;padding:11px;border:1px solid #ffffff65
+}
+#memoOpen:hover{background:#11695f}
+#memo{
+ width:min(max(20vw,240px),94vw,94dvh);aspect-ratio:1;
+ display:flex;flex-direction:column;border-radius:16px;
+ overflow:hidden;background:#fffdf5;border:1px solid #cedbd3
+}
+#memoHead{
+ display:flex;align-items:center;background:#e2efe9;color:#184e48;
+ padding-left:14px;font-size:15px;font-weight:600;gap:8px
+}
+#memoGrip{flex:1;cursor:grab;touch-action:none;user-select:none;padding:9px 0}
+#memoGrip:active{cursor:grabbing}
+#memoStatus{font-size:12px;font-weight:400}
+#memoHide{padding:0;margin:0;width:42px;height:42px;background:transparent;border:0;font-size:22px}
+#memoHide:hover{background:#cbded6}
+#memoText{
+ flex:1;min-height:0;width:100%;resize:none;border:0;background:transparent;
+ padding:12px 15px;color:#203938;font:16px/1.65 system-ui,"Microsoft JhengHei",sans-serif
+}
+#memoText:focus{outline:2px solid #8bb6aa;outline-offset:-2px}
+@media print{#memoOpen,#memo{display:none}}
 </style><main><small>WEB DEVELOPMENT ESSENTIALS</small>
 <div id="home"><h1>前端複習室</h1>選擇科目，閱讀筆記或開始練習。
 <div class="choices"><button id="htmlChoice"><small>06 MODULES　·　298 題</small><strong>HTML</strong>文件結構、表單、語意與圖形<span>進入 HTML →</span></button><button id="cssChoice"><small id="cssCount"></small><strong>CSS</strong>樣式、排版、互動與響應式設計<span>進入 CSS →</span></button></div></div>
@@ -39,6 +68,18 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#153944;color:#edfffb
 <details><summary>題目來源與作答說明</summary>Module 1 的 38 題取自 Edube，答案依課文判讀。Module 2–6 的隨堂題需 Premium，各單元的 52 題均為自編，含相關屬性延伸。題目依檔案順序排列，每輪只打亂選項。可用總題庫跳題。每題單選，未指定 CSS 時採一般瀏覽器預設樣式。錯題儲存在目前瀏覽器，重答正確就移除。筆記可按 Ctrl+P 列印。</details>
 </div><div id="cssInfo" hidden><b id="cssStats"></b><br><small>英文單選，中文解析。題序固定，每輪打亂選項。</small></div><nav id="menu"><select id="mod" aria-label="單元"></select><button id="notes">重點筆記</button><button class="primary" id="all">開始練習</button><button id="wrong"></button><button id="stars" hidden></button></nav>
 <div id="view" aria-live="polite"></div></div></main>
+<button id="memoOpen" title="展開筆記本" aria-label="展開筆記本" aria-controls="memo" aria-expanded="false">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+<rect x="5" y="3" width="16" height="18" rx="3"/><path d="M3 8h4M3 12h4M3 16h4M11 8h6M11 12h4"/>
+</svg></button>
+<aside id="memo" aria-label="共用筆記本" hidden>
+ <div id="memoHead">
+  <div id="memoGrip" title="拖曳移動筆記本">⠿　筆記本</div>
+  <span id="memoStatus" role="status"></span>
+  <button id="memoHide" title="縮小筆記本" aria-label="縮小筆記本">−</button>
+ </div>
+ <textarea id="memoText" aria-label="HTML 與 CSS 共用筆記" placeholder="記下題號、頁碼或容易忘記的觀念…" spellcheck="false"></textarea>
+</aside>
 <script>
 const D=DATAHERE,$=id=>document.getElementById(id),view=$('view'),mod=$('mod'),names=['全部單元','HTML 基礎','文字與表格','媒體與表單','樣式與屬性','語意與無障礙','進階功能']
 names.forEach((n,i)=>{if(i)mod.add(new Option('Module '+i+' · '+n,i))});mod.value='3'
@@ -353,4 +394,57 @@ $('stars').onclick=()=>{
  start(courseQs.filter(q=>stars.has(q.id)),'stars')
  if(deck.length)openBank()
 }
+
+function setupMemo(){
+ const panel=$('memo'), launcher=$('memoOpen'), grip=$('memoGrip')
+ const input=$('memoText'), status=$('memoStatus')
+ const key='edube.shared.memo.v1'
+ let drag=null
+ try{input.value=localStorage.getItem(key)??''}
+ catch{status.textContent='暫存於此頁'}
+ input.oninput=()=>{
+   try{
+     localStorage.setItem(key,input.value)
+     status.textContent='已儲存'
+   }catch{status.textContent='無法儲存'}
+ }
+ function move(left,top){
+   const maxX=document.documentElement.clientWidth-panel.offsetWidth
+   const maxY=window.innerHeight-panel.offsetHeight
+   panel.style.right='auto'
+   panel.style.bottom='auto'
+   panel.style.left=Math.max(0,Math.min(left,maxX))+'px'
+   panel.style.top=Math.max(0,Math.min(top,maxY))+'px'
+ }
+ function fit(){
+   if(panel.hidden)return
+   const rect=panel.getBoundingClientRect()
+   move(rect.left,rect.top)
+ }
+ launcher.onclick=()=>{
+   launcher.hidden=true
+   launcher.setAttribute('aria-expanded','true')
+   panel.hidden=false
+   fit()
+   input.focus()
+ }
+ $('memoHide').onclick=()=>{
+   panel.hidden=true
+   launcher.hidden=false
+   launcher.setAttribute('aria-expanded','false')
+   launcher.focus()
+ }
+ grip.onpointerdown=e=>{
+   if(e.button!==0||!e.isPrimary)return
+   const rect=panel.getBoundingClientRect()
+   drag={id:e.pointerId,x:e.clientX-rect.left,y:e.clientY-rect.top}
+   grip.setPointerCapture(e.pointerId)
+ }
+ grip.onpointermove=e=>{
+   if(drag?.id===e.pointerId)move(e.clientX-drag.x,e.clientY-drag.y)
+ }
+ grip.onlostpointercapture=()=>{drag=null}
+ window.addEventListener('resize',fit)
+}
+setupMemo()
 </script></html>

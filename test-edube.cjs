@@ -1,6 +1,6 @@
 const fs=require('fs'),assert=require('assert')
 class E{style={};children=[];value='0';classList={add(){}};append(e){this.children.push(e)}replaceChildren(){this.children=[]}focus(){}add(){}setAttribute(){}showModal(){}close(){}querySelector(){return null}}
-let nodes={},document={getElementById:k=>nodes[k]??=new E,createElement:()=>new E},window={scrollTo(){}},Option=E,FormData=class extends Array{constructor(){super()}}
+let nodes={},document={getElementById:k=>nodes[k]??=new E,createElement:()=>new E},window={addEventListener(){},scrollTo(){}},Option=E,FormData=class extends Array{constructor(){super()}}
 eval(fs.readFileSync('index.html','utf8').split('<script>')[1].split('</script>')[0]+`
 let children=()=>view.children[0].children,foot=()=>children().at(-1).children
 for(let m of [...Array.from(courses.keys(),n=>'css'+n),'1','2','3','4','5','6']){
